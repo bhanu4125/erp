@@ -50,3 +50,4 @@
 | #36 (GH #37) | `feat/attendance-api` | implement attendance API with filters and summary aggregation | Merged |
 | #37 (GH #38) | `feat/attendance-table` | build ATTENDANCE subject table with badges, search and date filter | Merged |
 | #38 (GH #39) | `feat/attendance-calculator` | add 75% safe-bunk and classes-needed calculator widget | Merged |
+| #39 (GH #40) | `feat/attendance-charts` | add attendance bar chart and radial progress card | Merged |
