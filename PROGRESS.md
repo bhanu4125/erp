@@ -22,3 +22,4 @@
 | #18 | `test/profile-api` | add Vitest tests for profile and history APIs | Merged |
 | #19 | `feat/profile-identity-card` | build profile identity card with avatar upload | Merged |
 | #20 | `feat/academic-details-panel` | build Academic Details panel with Edit button | Merged |
+| #21 | `feat/personal-details-panel` | build Personal Details panel | Merged |
