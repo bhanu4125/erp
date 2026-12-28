@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Landmark, Pencil } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ProfileTabsNav } from "@/components/profile/profile-tabs-nav";
-import type { BankInput } from "./bank-edit-modal";
+import { BankEditModal, type BankInput } from "./bank-edit-modal";
 
 export const FALLBACK_BANK: BankInput = {
   bankName: "State Bank of India",
@@ -64,7 +64,7 @@ export function BankTab() {
           ))}
         </dl>
       </section>
-      {/* bank-edit-modal-slot */}
+      <BankEditModal open={editOpen} onClose={() => setEditOpen(false)} bank={bank} onSaved={setBank} />
     </motion.div>
   );
 }
