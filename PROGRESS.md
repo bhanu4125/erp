@@ -24,3 +24,4 @@
 | #20 | `feat/academic-details-panel` | build Academic Details panel with Edit button | Merged |
 | #21 | `feat/personal-details-panel` | build Personal Details panel | Merged |
 | #22 | `test/profile-panels` | add unit tests for profile panels | Merged |
+| #23 | `feat/modal-primitive` | build accessible Framer Motion modal primitive | Merged |
