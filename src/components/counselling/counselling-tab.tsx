@@ -5,8 +5,8 @@ import { CalendarPlus, HeartHandshake, MessageCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ProfileTabsNav } from "@/components/profile/profile-tabs-nav";
 import { cn } from "@/lib/utils";
-import type { CounsellingSessionInput } from "./counselling-session-modal";
-import type { ChatMessageInput } from "./counselling-chat-drawer";
+import { CounsellingSessionModal, type CounsellingSessionInput } from "./counselling-session-modal";
+import { CounsellingChatDrawer, type ChatMessageInput } from "./counselling-chat-drawer";
 
 export const FALLBACK_SESSIONS: CounsellingSessionInput[] = [
   { id: "sess-1", mentorName: "Dr. K. Sravani", date: "2026-08-08", remarks: "Progress reviewed", status: "Completed" },
@@ -79,8 +79,8 @@ export function CounsellingTab() {
           <p className="mt-1 text-sm text-slate-700">{messages[messages.length - 1]?.body ?? "No messages yet."}</p>
         </div>
       </section>
-      {/* counselling-session-modal-slot */}
-      {/* counselling-chat-drawer-slot */}
+      <CounsellingSessionModal open={sessionOpen} onClose={() => setSessionOpen(false)} onAdded={(s) => setSessions((prev) => [s, ...prev])} />
+      <CounsellingChatDrawer open={chatOpen} onClose={() => setChatOpen(false)} messages={messages} onSent={(m) => setMessages((prev) => [...prev, m])} />
     </motion.div>
   );
 }
