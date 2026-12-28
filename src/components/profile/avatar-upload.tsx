@@ -45,8 +45,11 @@ export function AvatarUpload({ avatarUrl, name, onAvatarChange }: AvatarUploadPr
   }
 
   return (
-    /* avatar-drop-zone */
-    <div className="flex flex-col items-center">
+    <div
+      className="flex flex-col items-center"
+      onDragOver={(e) => e.preventDefault()}
+      onDrop={(e) => { e.preventDefault(); void handleFile(e.dataTransfer.files?.[0]); }}
+    >
       <div className="relative">
         {preview ? (
           // eslint-disable-next-line @next/next/no-img-element
