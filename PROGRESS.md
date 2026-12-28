@@ -13,3 +13,4 @@
 | #9 | `feat/toast-system` | add animated Framer Motion toast provider and login trigger | Merged |
 | #10 | `test/toast-and-login` | add unit tests for login page and toast system | Merged |
 | #11 | `feat/erp-sidebar-shell` | build fixed 260px VVIT ERP sidebar shell | Merged |
+| #12 | `feat/erp-topbar` | build sticky ERP topbar with chat, bell and avatar menu | Merged |
