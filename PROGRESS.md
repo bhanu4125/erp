@@ -7,3 +7,4 @@
 | #3 | `chore/vitest-setup` | configure Vitest + React Testing Library with smoke test | Merged |
 | #4 | `feat/prisma-schema` | add Prisma schema with all core VVIT models and client | Merged |
 | #5 | `feat/prisma-seed` | add idempotent Prisma seed for VVIT CSE student data | Merged |
+| #6 | `feat/auth-session` | add session auth utilities and login/logout/me API routes | Merged |
