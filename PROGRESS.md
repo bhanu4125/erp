@@ -61,3 +61,4 @@
 | #47 (GH #48) | `feat/book-issues-ui` | build BOOK ISSUES tab with countdowns, fines and search | Merged |
 | #48 (GH #49) | `feat/book-renew-modal` | add book renewal modal with +14 days and max-renewal check | Merged |
 | #49 (GH #50) | `test/library-module` | add library fine, API and component tests | Merged |
+| #50 (GH #51) | `feat/notes-api` | implement study notes API with CRUD and bookmarks | Merged |
