@@ -5,6 +5,7 @@ import { Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { ProfileTabsNav } from "@/components/profile/profile-tabs-nav";
 import { computeSubjectStats, overallPercentage, type AttendanceRecordInput, type SubjectAttendance } from "@/lib/attendance";
+import { AttendanceCalculator } from "./attendance-calculator";
 import { cn } from "@/lib/utils";
 
 export const FALLBACK_ATTENDANCE: AttendanceRecordInput[] = [
@@ -117,7 +118,7 @@ export function AttendanceTab() {
           </table>
         </div>
       </section>
-      {/* attendance-calculator-slot */}
+      <AttendanceCalculator stats={stats} />
       {/* attendance-charts-slot */}
     </motion.div>
   );
