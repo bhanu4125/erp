@@ -66,3 +66,4 @@
 | #52 (GH #53) | `feat/notes-upload-modal` | add Add Study Note modal wired to notes API | Merged |
 | #53 (GH #54) | `test/notes-module` | add notes UI and upload modal tests | Merged |
 | #54 (GH #55) | `feat/leave-api` | implement leave requests API with validation | Merged |
+| #55 (GH #56) | `feat/leave-ui` | build LEAVE tab with status pills | Merged |
