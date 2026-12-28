@@ -5,7 +5,7 @@ import { Bookmark, BookmarkCheck, FileText, Plus, Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { ProfileTabsNav } from "@/components/profile/profile-tabs-nav";
 import { cn } from "@/lib/utils";
-import type { StudyNoteInput } from "./notes-upload-modal";
+import { NotesUploadModal, type StudyNoteInput } from "./notes-upload-modal";
 
 export const FALLBACK_NOTES: StudyNoteInput[] = [
   { id: "note-1", subject: "Machine Learning", semester: "4-1", title: "Unit 1 — Introduction to ML", faculty: "Dr. K. Sravani", fileUrl: "", bookmarked: true },
@@ -98,7 +98,7 @@ export function NotesTab() {
           {filtered.length === 0 ? <p className="text-sm text-slate-500">No notes match these filters.</p> : null}
         </div>
       </section>
-      {/* notes-upload-modal-slot */}
+      <NotesUploadModal open={addOpen} onClose={() => setAddOpen(false)} onAdded={(n) => setNotes((prev) => [n, ...prev])} />
     </motion.div>
   );
 }
