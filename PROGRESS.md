@@ -11,3 +11,4 @@
 | #7 | `test/auth-api` | add unit tests for auth utilities and API routes | Merged |
 | #8 | `feat/login-page` | build VVIT ERP login page with demo login | Merged |
 | #9 | `feat/toast-system` | add animated Framer Motion toast provider and login trigger | Merged |
+| #10 | `test/toast-and-login` | add unit tests for login page and toast system | Merged |
