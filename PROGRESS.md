@@ -29,3 +29,4 @@
 | #25 | `test/edit-profile-modal` | add unit tests for Edit Profile modal | Merged |
 | #26 | `feat/stepper-current-panel` | build right-hand stepper Current panel | Merged |
 | #27 | `feat/stepper-college-school` | add college and school steps to vertical stepper | Merged |
+| #28 | `feat/history-modals` | add college/school history modals and profile workspace | Merged |
