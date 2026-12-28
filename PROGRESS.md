@@ -72,3 +72,4 @@
 | #58 (GH #59) | `feat/documents-api` | implement student documents API | Merged |
 | #59 (GH #60) | `feat/documents-ui` | build DOCUMENTS tab with verification badges | Merged |
 | #60 (GH #61) | `feat/document-upload-modal` | add Upload Document modal wired to documents API | Merged |
+| #61 (GH #62) | `test/documents-module` | add documents, notes and leave API plus UI tests | Merged |
