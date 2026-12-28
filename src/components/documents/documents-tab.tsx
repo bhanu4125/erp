@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { BadgeCheck, Clock, FileCheck2, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ProfileTabsNav } from "@/components/profile/profile-tabs-nav";
-import type { DocumentInput } from "./document-upload-modal";
+import { DocumentUploadModal, type DocumentInput } from "./document-upload-modal";
 
 export const FALLBACK_DOCUMENTS: DocumentInput[] = [
   { id: "doc-1", name: "Aadhaar Card", category: "Identity", verified: true, fileUrl: "" },
@@ -67,7 +67,7 @@ export function DocumentsTab() {
           {documents.length === 0 ? <p className="text-sm text-slate-500">No documents uploaded yet.</p> : null}
         </div>
       </section>
-      {/* document-upload-modal-slot */}
+      <DocumentUploadModal open={uploadOpen} onClose={() => setUploadOpen(false)} onAdded={(d) => setDocuments((prev) => [d, ...prev])} />
     </motion.div>
   );
 }

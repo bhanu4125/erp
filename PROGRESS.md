@@ -71,3 +71,4 @@
 | #57 (GH #58) | `test/leave-module` | add leave UI and request modal tests | Merged |
 | #58 (GH #59) | `feat/documents-api` | implement student documents API | Merged |
 | #59 (GH #60) | `feat/documents-ui` | build DOCUMENTS tab with verification badges | Merged |
+| #60 (GH #61) | `feat/document-upload-modal` | add Upload Document modal wired to documents API | Merged |
