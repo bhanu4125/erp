@@ -8,7 +8,7 @@ import { computeSubjectStats, overallPercentage } from "@/lib/attendance";
 import { FALLBACK_ATTENDANCE } from "@/components/attendance/attendance-tab";
 import { FALLBACK_FEES } from "@/components/fees/fees-tab";
 import { buildFeeBreakdown, formatINR } from "@/lib/fees";
-import type { SummaryData } from "./summary-charts";
+import { SummaryCharts, type SummaryData } from "./summary-charts";
 
 export const FALLBACK_SUMMARY: SummaryData & {
   netPayable: number; activeBooks: number; pendingLeaves: number; achievements: number; internships: number; nextExam: string;
@@ -97,7 +97,7 @@ export function SummaryTab() {
           ))}
         </div>
       </section>
-      {/* summary-charts-slot */}
+      <SummaryCharts summary={summary} />
     </motion.div>
   );
 }
