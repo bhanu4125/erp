@@ -53,3 +53,4 @@
 | #39 (GH #40) | `feat/attendance-charts` | add attendance bar chart and radial progress card | Merged |
 | #40 (GH #41) | `test/attendance-module` | add attendance API, calculator and component tests | Merged |
 | #41 (GH #42) | `feat/fees-api` | implement fees API with simulated payment and receipts | Merged |
+| #42 (GH #43) | `feat/fees-ledger-ui` | build FEES ASSIGN semester ledger with reimbursement breakdown | Merged |
