@@ -85,3 +85,13 @@
 | #71 (GH #72) | `feat/counselling-ui` | build COUNSELLING tab with mentor and sessions | Merged |
 | #72 (GH #73) | `feat/counselling-session-modal` | add session request modal, chat drawer and wire all tabs | Merged |
 | #73 (GH #74) | `test/counselling-module` | add counselling API, UI, modal and chat tests | Merged |
+| #74 (GH #75) | `docs/phase2-final-metrics` | record verified Phase 2 final metrics | Merged |
+
+## Phase 2 Final Metrics (verified on `main` after Phase 2 PR #73)
+
+- **Merged PRs:** 38 Phase 2 PRs (#36–#73; GitHub #37–#74 because Phase 1 ended at GitHub #36, plus this metrics follow-up)
+- **Commits:** 149 on `main` after Phase 2 PR #73 (73 after Phase 1 + 38 Phase 2 commits + 38 merge commits)
+- **Tests:** 90 passing tests in 27 test files (`npm test`), up from 43 tests / 13 files after Phase 1
+- **LOC:** 6,163 lines in `src/` + `prisma/` (4,664 production + 1,499 test; 6,636 tracked lines excluding `package-lock.json`)
+- **Verification:** `npm run lint && npm run typecheck && npm test && npm run build` — all passing; GitHub Actions CI green on `main`; all 9 wired tab routes return HTTP 200
+- **Delivered:** ATTENDANCE (table, filters, 75% calculator, charts), FEES ASSIGN (ledger, payment modal, printable receipt), BOOK ISSUES (₹2/day fines, renewal modal), NOTES, LEAVE, DOCUMENTS, BANK INFO, SUMMARY and COUNSELLING tabs — each with API, UI, feature modal/drawer and tests. PRs #50–#73 follow the same api→ui→feature→test pattern as the explicitly specified #36–#49.
