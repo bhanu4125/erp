@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 import { ProfileTabsNav } from "@/components/profile/profile-tabs-nav";
 import { buildFeeBreakdown, formatINR, type FeePaymentResult, type FeeRecordInput } from "@/lib/fees";
+import { FeesPaymentModal } from "./fees-payment-modal";
 import { cn } from "@/lib/utils";
 
 export const FALLBACK_FEES: FeeRecordInput[] = [
@@ -98,7 +99,7 @@ export function FeesTab() {
         )}
       </section>
       {/* receipt-slot */}
-      {/* payment-modal-slot */}
+      <FeesPaymentModal open={payOpen} onClose={() => setPayOpen(false)} semester={semester} amount={breakdown.netPayable} onPaid={(r) => setReceipt(r)} />
     </motion.div>
   );
 }

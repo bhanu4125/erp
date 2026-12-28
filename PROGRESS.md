@@ -54,3 +54,4 @@
 | #40 (GH #41) | `test/attendance-module` | add attendance API, calculator and component tests | Merged |
 | #41 (GH #42) | `feat/fees-api` | implement fees API with simulated payment and receipts | Merged |
 | #42 (GH #43) | `feat/fees-ledger-ui` | build FEES ASSIGN semester ledger with reimbursement breakdown | Merged |
+| #43 (GH #44) | `feat/fees-payment-modal` | add Pay Pending Fee modal with UPI/NetBanking/Card modes | Merged |
