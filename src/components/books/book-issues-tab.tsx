@@ -5,6 +5,7 @@ import { BookOpen, Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { ProfileTabsNav } from "@/components/profile/profile-tabs-nav";
 import { daysUntilDue, fineForBook, overdueDays, type BookInput } from "@/lib/library";
+import { BookRenewModal } from "./book-renew-modal";
 import { cn } from "@/lib/utils";
 
 export const FALLBACK_BOOKS: BookInput[] = [
@@ -109,7 +110,7 @@ export function BookIssuesTab() {
           {filtered.length === 0 ? <p className="text-sm text-slate-500">No books match this search.</p> : null}
         </div>
       </section>
-      {/* book-renew-modal-slot */}
+      <BookRenewModal open={renewOpen} book={renewBook} onClose={() => setRenewOpen(false)} onRenewed={(b) => setBooks((prev) => prev.map((x) => (x.id === b.id ? b : x)))} />
     </motion.div>
   );
 }
