@@ -36,3 +36,4 @@
 | #32 | `feat/tab-placeholders` | wire remaining tabs and sidebar routes to typed shells | Merged |
 | #33 | `style/phase1-responsive-polish` | refine responsive breakpoints, focus visibility and print polish | Merged |
 | #34 | `test/phase1-integration` | add Phase 1 integration test for login-to-profile flow | Merged |
+| #35 | `docs/phase1-readme-progress` | add README and finalize Phase 1 progress metrics | Merged |
