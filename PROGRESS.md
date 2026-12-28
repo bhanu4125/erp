@@ -74,3 +74,4 @@
 | #60 (GH #61) | `feat/document-upload-modal` | add Upload Document modal wired to documents API | Merged |
 | #61 (GH #62) | `test/documents-module` | add documents, notes and leave API plus UI tests | Merged |
 | #62 (GH #63) | `feat/bank-api` | implement bank info API with IFSC validation | Merged |
+| #63 (GH #64) | `feat/bank-info-ui` | build BANK INFO tab with masked account display | Merged |
