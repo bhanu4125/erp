@@ -8,3 +8,4 @@
 | #4 | `feat/prisma-schema` | add Prisma schema with all core VVIT models and client | Merged |
 | #5 | `feat/prisma-seed` | add idempotent Prisma seed for VVIT CSE student data | Merged |
 | #6 | `feat/auth-session` | add session auth utilities and login/logout/me API routes | Merged |
+| #7 | `test/auth-api` | add unit tests for auth utilities and API routes | Merged |
