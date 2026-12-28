@@ -5,7 +5,7 @@ import { CalendarOff, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ProfileTabsNav } from "@/components/profile/profile-tabs-nav";
 import { cn } from "@/lib/utils";
-import type { LeaveInput } from "./leave-request-modal";
+import { LeaveRequestModal, type LeaveInput } from "./leave-request-modal";
 
 export const FALLBACK_LEAVES: LeaveInput[] = [
   { id: "leave-1", type: "Casual Leave", fromDate: "2026-08-10", toDate: "2026-08-11", reason: "Family function", status: "Pending" },
@@ -70,7 +70,7 @@ export function LeaveTab() {
           </table>
         </div>
       </section>
-      {/* leave-request-modal-slot */}
+      <LeaveRequestModal open={requestOpen} onClose={() => setRequestOpen(false)} onAdded={(l) => setLeaves((prev) => [l, ...prev])} />
     </motion.div>
   );
 }
