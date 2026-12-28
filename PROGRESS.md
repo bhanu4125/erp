@@ -32,3 +32,4 @@
 | #28 | `feat/history-modals` | add college/school history modals and profile workspace | Merged |
 | #29 | `test/stepper-and-history` | add unit tests for stepper and history modals | Merged |
 | #30 | `feat/avatar-upload` | add drag-and-drop avatar upload with preview and persistence | Merged |
+| #31 | `feat/profile-skeletons` | add profile skeleton loaders and error boundary | Merged |
