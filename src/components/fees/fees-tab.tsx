@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ProfileTabsNav } from "@/components/profile/profile-tabs-nav";
 import { buildFeeBreakdown, formatINR, type FeePaymentResult, type FeeRecordInput } from "@/lib/fees";
 import { FeesPaymentModal } from "./fees-payment-modal";
+import { FeesReceipt } from "./fees-receipt";
 import { cn } from "@/lib/utils";
 
 export const FALLBACK_FEES: FeeRecordInput[] = [
@@ -98,7 +99,7 @@ export function FeesTab() {
           <p className="mt-5 rounded-lg bg-green-50 px-4 py-2 text-sm font-semibold text-green-800">All fees for semester {semester} are settled. 🎉</p>
         )}
       </section>
-      {/* receipt-slot */}
+      {receipt ? <FeesReceipt payment={receipt} /> : null}
       <FeesPaymentModal open={payOpen} onClose={() => setPayOpen(false)} semester={semester} amount={breakdown.netPayable} onPaid={(r) => setReceipt(r)} />
     </motion.div>
   );
