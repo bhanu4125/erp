@@ -55,3 +55,4 @@
 | #41 (GH #42) | `feat/fees-api` | implement fees API with simulated payment and receipts | Merged |
 | #42 (GH #43) | `feat/fees-ledger-ui` | build FEES ASSIGN semester ledger with reimbursement breakdown | Merged |
 | #43 (GH #44) | `feat/fees-payment-modal` | add Pay Pending Fee modal with UPI/NetBanking/Card modes | Merged |
+| #44 (GH #45) | `feat/fees-receipt-pdf` | add printable VVIT fee receipt generator | Merged |
