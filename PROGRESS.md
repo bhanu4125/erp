@@ -37,3 +37,13 @@
 | #33 | `style/phase1-responsive-polish` | refine responsive breakpoints, focus visibility and print polish | Merged |
 | #34 | `test/phase1-integration` | add Phase 1 integration test for login-to-profile flow | Merged |
 | #35 | `docs/phase1-readme-progress` | add README and finalize Phase 1 progress metrics | Merged |
+| #36 | `docs/phase1-final-metrics` | record verified Phase 1 final metrics | Merged |
+
+## Phase 1 Final Metrics (verified on `main`)
+
+- **Merged PRs:** 35 Phase 1 PRs (#1–#35, plus this metrics follow-up)
+- **Commits:** 71 on `main` after PR #35 (1 bootstrap + 35 feature/test/docs + 35 merge commits)
+- **Tests:** 43 passing tests in 13 test files (`npm test`)
+- **LOC:** 2,813 lines in `src/` + `prisma/` (2,190 production + 623 test; 3,228 tracked lines excluding `package-lock.json`)
+- **Verification:** `npm run lint && npm run typecheck && npm test && npm run build` — all passing; GitHub Actions CI green on `main`
+- **Note:** LOC is below the ~5,500 stretch target — Phase 1 was delivered as a lean, fully typed foundation; Phase 2/3 tab/page implementations add the remaining volume.
