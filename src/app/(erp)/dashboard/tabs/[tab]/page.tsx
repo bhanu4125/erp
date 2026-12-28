@@ -1,30 +1,38 @@
 import { notFound } from "next/navigation";
-import { SectionPlaceholder } from "@/components/layout/section-placeholder";
+import { AttendanceTab } from "@/components/attendance/attendance-tab";
+import { BankTab } from "@/components/bank/bank-tab";
+import { BookIssuesTab } from "@/components/books/book-issues-tab";
+import { CounsellingTab } from "@/components/counselling/counselling-tab";
+import { DocumentsTab } from "@/components/documents/documents-tab";
+import { FeesTab } from "@/components/fees/fees-tab";
+import { LeaveTab } from "@/components/leave/leave-tab";
+import { NotesTab } from "@/components/notes/notes-tab";
+import { SummaryTab } from "@/components/summary/summary-tab";
 import { PROFILE_TABS } from "@/lib/nav";
 
-const DESCRIPTIONS: Record<string, string> = {
-  attendance: "Monthly and subject-wise attendance for CSE Section D, Batch 2023-27.",
-  fees: "Fee assignment, reimbursement status and receipts for 2026-27.",
-  books: "Library book issues, due dates and fines.",
-  notes: "Subject study notes shared by faculty for semester 4-1.",
-  leave: "Leave applications and approval status.",
-  documents: "Uploaded certificates and verification status.",
-  bank: "Bank account details used for fee reimbursement.",
-  summary: "Semester-wise academic summary and SGPA trend.",
-  counselling: "Counselling sessions with your faculty mentor.",
-};
-
 export default function ProfileTabPage({ params }: { params: { tab: string } }) {
-  const tab = PROFILE_TABS.find((t) => t.slug === params.tab);
-  if (!tab || tab.slug === "profile") notFound();
-  return (
-    <SectionPlaceholder
-      title={tab.label.charAt(0) + tab.label.slice(1).toLowerCase()}
-      description={DESCRIPTIONS[tab.slug] ?? "VVIT profile section."}
-      showTabs
-      showChart={tab.slug === "summary"}
-    />
-  );
+  switch (params.tab) {
+    case "attendance":
+      return <AttendanceTab />;
+    case "fees":
+      return <FeesTab />;
+    case "books":
+      return <BookIssuesTab />;
+    case "notes":
+      return <NotesTab />;
+    case "leave":
+      return <LeaveTab />;
+    case "documents":
+      return <DocumentsTab />;
+    case "bank":
+      return <BankTab />;
+    case "summary":
+      return <SummaryTab />;
+    case "counselling":
+      return <CounsellingTab />;
+    default:
+      notFound();
+  }
 }
 
 export function generateStaticParams() {

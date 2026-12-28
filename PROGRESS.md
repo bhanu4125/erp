@@ -83,3 +83,4 @@
 | #69 (GH #70) | `test/summary-module` | add summary UI and charts tests | Merged |
 | #70 (GH #71) | `feat/counselling-api` | implement counselling sessions and chat API | Merged |
 | #71 (GH #72) | `feat/counselling-ui` | build COUNSELLING tab with mentor and sessions | Merged |
+| #72 (GH #73) | `feat/counselling-session-modal` | add session request modal, chat drawer and wire all tabs | Merged |
