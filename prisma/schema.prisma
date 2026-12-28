@@ -1,0 +1,232 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Student {
+  id             String   @id @default(cuid())
+  rollNumber     String   @unique
+  name           String
+  passwordHash   String
+  batch          String
+  course         String
+  branch         String
+  academicYear   String
+  yearSemester   String
+  section        String
+  seatType       String
+  status         String   @default("Continue")
+  phone          String
+  email          String   @unique
+  address        String   @default("")
+  avatarUrl      String?
+  bankName       String   @default("")
+  bankAccount    String   @default("")
+  bankIfsc       String   @default("")
+  collegeInfo    String   @default("")
+  collegeBoard   String   @default("")
+  collegeMarks   String   @default("")
+  schoolInfo     String   @default("")
+  schoolBoard    String   @default("")
+  schoolMarks    String   @default("")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  attendance     AttendanceRecord[]
+  fees           FeeRecord[]
+  books          BookIssue[]
+  notes          StudyNote[]
+  leaves         LeaveRequest[]
+  documents      StudentDocument[]
+  counselling    CounsellingSession[]
+  examResults    ExamResult[]
+  surveys        SurveyResponse[]
+  achievements   Achievement[]
+  internships    Internship[]
+  tests          OnlineTest[]
+  notifications  Notification[]
+  chatMessages   ChatMessage[]
+}
+
+model AttendanceRecord {
+  id        String   @id @default(cuid())
+  studentId String
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  subject   String
+  date      String
+  period    Int
+  status    String
+  createdAt DateTime @default(now())
+}
+
+model FeeRecord {
+  id             String   @id @default(cuid())
+  studentId      String
+  student        Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  semester       String
+  category       String
+  amount         Float
+  reimbursement  Float    @default(0)
+  paid           Float    @default(0)
+  status         String
+  receiptNo      String   @default("")
+  createdAt      DateTime @default(now())
+}
+
+model BookIssue {
+  id         String    @id @default(cuid())
+  studentId  String
+  student    Student   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  title      String
+  author     String
+  isbn       String
+  issuedAt   String
+  dueAt      String
+  returnedAt String?
+  fine       Float     @default(0)
+  createdAt  DateTime  @default(now())
+}
+
+model StudyNote {
+  id         String   @id @default(cuid())
+  studentId  String
+  student    Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  subject    String
+  semester   String
+  title      String
+  faculty    String
+  fileUrl    String   @default("")
+  bookmarked Boolean  @default(false)
+  createdAt  DateTime @default(now())
+}
+
+model LeaveRequest {
+  id        String   @id @default(cuid())
+  studentId String
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  type      String
+  fromDate  String
+  toDate    String
+  reason    String
+  status    String   @default("Pending")
+  createdAt DateTime @default(now())
+}
+
+model StudentDocument {
+  id        String   @id @default(cuid())
+  studentId String
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  name      String
+  category  String
+  verified  Boolean  @default(false)
+  fileUrl   String   @default("")
+  createdAt DateTime @default(now())
+}
+
+model CounsellingSession {
+  id          String   @id @default(cuid())
+  studentId   String
+  student     Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  mentorName  String
+  date        String
+  remarks     String   @default("")
+  status      String   @default("Scheduled")
+  createdAt   DateTime @default(now())
+}
+
+model ExamNotification {
+  id        String   @id @default(cuid())
+  title     String
+  semester  String
+  examDate  String
+  venue     String   @default("")
+  createdAt DateTime @default(now())
+}
+
+model ExamRoutine {
+  id        String   @id @default(cuid())
+  subject   String
+  semester  String
+  examDate  String
+  time      String
+  hall      String   @default("")
+  createdAt DateTime @default(now())
+}
+
+model ExamResult {
+  id        String   @id @default(cuid())
+  studentId String
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  semester  String
+  subject   String
+  credits   Float
+  grade     String
+  sgpa      Float
+  createdAt DateTime @default(now())
+}
+
+model SurveyResponse {
+  id        String   @id @default(cuid())
+  studentId String
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  survey    String
+  response  String
+  submitted Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Achievement {
+  id        String   @id @default(cuid())
+  studentId String
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  title     String
+  category  String
+  date      String
+  description String @default("")
+  createdAt DateTime @default(now())
+}
+
+model Internship {
+  id        String   @id @default(cuid())
+  studentId String
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  company   String
+  role      String
+  status    String   @default("Applied")
+  stipend   Float    @default(0)
+  createdAt DateTime @default(now())
+}
+
+model OnlineTest {
+  id        String   @id @default(cuid())
+  studentId String
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  title     String
+  subject   String
+  score     Float?
+  total     Int      @default(100)
+  status    String   @default("Not Started")
+  createdAt DateTime @default(now())
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  studentId String
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  title     String
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  studentId String
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  sender    String
+  body      String
+  createdAt DateTime @default(now())
+}
