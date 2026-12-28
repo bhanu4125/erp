@@ -69,3 +69,4 @@
 | #55 (GH #56) | `feat/leave-ui` | build LEAVE tab with status pills | Merged |
 | #56 (GH #57) | `feat/leave-request-modal` | add Apply for Leave modal wired to leave API | Merged |
 | #57 (GH #58) | `test/leave-module` | add leave UI and request modal tests | Merged |
+| #58 (GH #59) | `feat/documents-api` | implement student documents API | Merged |
