@@ -34,3 +34,4 @@
 | #30 | `feat/avatar-upload` | add drag-and-drop avatar upload with preview and persistence | Merged |
 | #31 | `feat/profile-skeletons` | add profile skeleton loaders and error boundary | Merged |
 | #32 | `feat/tab-placeholders` | wire remaining tabs and sidebar routes to typed shells | Merged |
+| #33 | `style/phase1-responsive-polish` | refine responsive breakpoints, focus visibility and print polish | Merged |

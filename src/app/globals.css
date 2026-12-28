@@ -37,3 +37,9 @@ body {
     background: #ffffff;
   }
 }
+
+/* phase1-responsive-polish: small-screen focus visibility and tab scrolling */
+@media (max-width: 640px) {
+  [role="tablist"] { -webkit-overflow-scrolling: touch; }
+}
+:focus-visible { outline: 2px solid #00c0ef; outline-offset: 2px; }
