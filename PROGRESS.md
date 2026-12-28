@@ -80,3 +80,4 @@
 | #66 (GH #67) | `feat/summary-api` | implement summary aggregation API | Merged |
 | #67 (GH #68) | `feat/summary-ui` | build SUMMARY tab aggregate cards | Merged |
 | #68 (GH #69) | `feat/summary-charts` | add SGPA line and attendance charts to SUMMARY | Merged |
+| #69 (GH #70) | `test/summary-module` | add summary UI and charts tests | Merged |
