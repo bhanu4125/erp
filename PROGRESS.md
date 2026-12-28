@@ -16,3 +16,4 @@
 | #12 | `feat/erp-topbar` | build sticky ERP topbar with chat, bell and avatar menu | Merged |
 | #13 | `feat/dashboard-layout` | assemble dashboard layout with sidebar, topbar and canvas | Merged |
 | #14 | `test/shell-components` | add unit tests for sidebar, topbar and shell | Merged |
+| #15 | `feat/profile-tabs-nav` | build exact 10-tab profile navigation bar | Merged |
