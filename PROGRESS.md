@@ -21,3 +21,4 @@
 | #17 | `feat/profile-api` | add student profile and history API routes | Merged |
 | #18 | `test/profile-api` | add Vitest tests for profile and history APIs | Merged |
 | #19 | `feat/profile-identity-card` | build profile identity card with avatar upload | Merged |
+| #20 | `feat/academic-details-panel` | build Academic Details panel with Edit button | Merged |
