@@ -19,3 +19,4 @@
 | #15 | `feat/profile-tabs-nav` | build exact 10-tab profile navigation bar | Merged |
 | #16 | `test/profile-tabs-nav` | add unit tests for the 10-tab navigation bar | Merged |
 | #17 | `feat/profile-api` | add student profile and history API routes | Merged |
+| #18 | `test/profile-api` | add Vitest tests for profile and history APIs | Merged |
