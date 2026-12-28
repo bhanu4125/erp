@@ -76,3 +76,4 @@
 | #62 (GH #63) | `feat/bank-api` | implement bank info API with IFSC validation | Merged |
 | #63 (GH #64) | `feat/bank-info-ui` | build BANK INFO tab with masked account display | Merged |
 | #64 (GH #65) | `feat/bank-edit-modal` | add Edit Bank Details modal wired to bank API | Merged |
+| #65 (GH #66) | `test/bank-module` | add bank UI and edit modal tests | Merged |
