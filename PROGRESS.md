@@ -58,3 +58,4 @@
 | #44 (GH #45) | `feat/fees-receipt-pdf` | add printable VVIT fee receipt generator | Merged |
 | #45 (GH #46) | `test/fees-module` | add fees API, reimbursement and UI tests | Merged |
 | #46 (GH #47) | `feat/library-api` | implement books API with renewal/return and ₹2/day fines | Merged |
+| #47 (GH #48) | `feat/book-issues-ui` | build BOOK ISSUES tab with countdowns, fines and search | Merged |
