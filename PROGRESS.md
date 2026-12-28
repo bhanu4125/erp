@@ -9,3 +9,4 @@
 | #5 | `feat/prisma-seed` | add idempotent Prisma seed for VVIT CSE student data | Merged |
 | #6 | `feat/auth-session` | add session auth utilities and login/logout/me API routes | Merged |
 | #7 | `test/auth-api` | add unit tests for auth utilities and API routes | Merged |
+| #8 | `feat/login-page` | build VVIT ERP login page with demo login | Merged |
