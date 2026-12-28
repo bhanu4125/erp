@@ -48,3 +48,4 @@
 - **Verification:** `npm run lint && npm run typecheck && npm test && npm run build` — all passing; GitHub Actions CI green on `main`
 - **Note:** LOC is below the ~5,500 stretch target — Phase 1 was delivered as a lean, fully typed foundation; Phase 2/3 tab/page implementations add the remaining volume.
 | #36 (GH #37) | `feat/attendance-api` | implement attendance API with filters and summary aggregation | Merged |
+| #37 (GH #38) | `feat/attendance-table` | build ATTENDANCE subject table with badges, search and date filter | Merged |
