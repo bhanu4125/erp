@@ -50,34 +50,48 @@ async function main() {
 
   await prisma.attendanceRecord.createMany({
     data: [
-      { studentId: id, subject: "Machine Learning", date: "2026-08-03", period: 1, status: "PRESENT" },
-      { studentId: id, subject: "Machine Learning", date: "2026-08-04", period: 1, status: "PRESENT" },
-      { studentId: id, subject: "Web Technologies", date: "2026-08-03", period: 2, status: "PRESENT" },
-      { studentId: id, subject: "Compiler Design", date: "2026-08-05", period: 3, status: "ABSENT" },
-      { studentId: id, subject: "Cloud Computing", date: "2026-08-06", period: 2, status: "OD" },
+      { studentId: id, subject: "Machine Learning", date: "2026-08-03", period: 1, status: "PRESENT", semester: "4-1" },
+      { studentId: id, subject: "Machine Learning", date: "2026-08-04", period: 1, status: "PRESENT", semester: "4-1" },
+      { studentId: id, subject: "Machine Learning", date: "2026-08-05", period: 1, status: "PRESENT", semester: "4-1" },
+      { studentId: id, subject: "Machine Learning", date: "2026-08-06", period: 1, status: "ABSENT", semester: "4-1" },
+      { studentId: id, subject: "Web Technologies", date: "2026-08-03", period: 2, status: "PRESENT", semester: "4-1" },
+      { studentId: id, subject: "Web Technologies", date: "2026-08-04", period: 2, status: "PRESENT", semester: "4-1" },
+      { studentId: id, subject: "Web Technologies", date: "2026-08-05", period: 2, status: "ABSENT", semester: "4-1" },
+      { studentId: id, subject: "Compiler Design", date: "2026-08-05", period: 3, status: "ABSENT", semester: "4-1" },
+      { studentId: id, subject: "Compiler Design", date: "2026-08-06", period: 3, status: "PRESENT", semester: "4-1" },
+      { studentId: id, subject: "Cloud Computing", date: "2026-08-06", period: 4, status: "OD", semester: "4-1" },
+      { studentId: id, subject: "Cloud Computing", date: "2026-08-07", period: 4, status: "PRESENT", semester: "4-1" },
     ],
   });
-  await prisma.feeRecord.create({
-    data: {
-      studentId: id, semester: "4-1", category: "Tuition Fee", amount: 135000,
-      reimbursement: 135000, paid: 135000, status: "Paid", receiptNo: "VVIT-2026-4-1-001",
-    },
+  await prisma.feeRecord.createMany({
+    data: [
+      { studentId: id, semester: "4-1", category: "Tuition Fee", amount: 85000, reimbursement: 85000, paid: 0, status: "Paid", receiptNo: "VVIT-2026-4-1-001" },
+      { studentId: id, semester: "4-1", category: "JNTUK Exam Fee", amount: 3500, reimbursement: 3500, paid: 0, status: "Paid", receiptNo: "VVIT-2026-4-1-002" },
+      { studentId: id, semester: "4-1", category: "Library Fee", amount: 1500, reimbursement: 1500, paid: 0, status: "Paid", receiptNo: "VVIT-2026-4-1-003" },
+      { studentId: id, semester: "4-1", category: "Bus / Hostel Fee", amount: 20000, reimbursement: 0, paid: 0, status: "Pending", receiptNo: "" },
+      { studentId: id, semester: "3-2", category: "Tuition Fee", amount: 85000, reimbursement: 85000, paid: 0, status: "Paid", receiptNo: "VVIT-2026-3-2-001" },
+      { studentId: id, semester: "3-2", category: "JNTUK Exam Fee", amount: 3500, reimbursement: 3500, paid: 0, status: "Paid", receiptNo: "VVIT-2026-3-2-002" },
+    ],
   });
-  await prisma.bookIssue.create({
-    data: {
-      studentId: id, title: "Pattern Recognition and Machine Learning",
-      author: "Christopher Bishop", isbn: "978-0262035613",
-      issuedAt: "2026-08-01", dueAt: "2026-08-29", fine: 0,
-    },
+  await prisma.bookIssue.createMany({
+    data: [
+      { studentId: id, title: "Pattern Recognition and Machine Learning", author: "Christopher Bishop", isbn: "978-0262035613", issuedAt: "2026-08-01", dueAt: "2026-08-29", fine: 0 },
+      { studentId: id, title: "Introduction to Algorithms", author: "Thomas H. Cormen", isbn: "978-0262033848", issuedAt: "2026-07-10", dueAt: "2026-08-10", fine: 0 },
+      { studentId: id, title: "Computer Networks", author: "Andrew S. Tanenbaum", isbn: "978-0132125538", issuedAt: "2026-06-01", dueAt: "2026-07-01", returnedAt: "2026-07-05", fine: 8 },
+    ],
   });
-  await prisma.studyNote.create({
-    data: {
-      studentId: id, subject: "Machine Learning", semester: "4-1",
-      title: "Unit 1 — Introduction to ML", faculty: "Dr. K. Sravani", bookmarked: true,
-    },
+  await prisma.studyNote.createMany({
+    data: [
+      { studentId: id, subject: "Machine Learning", semester: "4-1", title: "Unit 1 — Introduction to ML", faculty: "Dr. K. Sravani", bookmarked: true },
+      { studentId: id, subject: "Web Technologies", semester: "4-1", title: "React Hooks Complete Guide", faculty: "Prof. R. Anitha", bookmarked: false },
+      { studentId: id, subject: "Compiler Design", semester: "4-1", title: "Lexical Analysis Notes", faculty: "Dr. P. Venkatesh", bookmarked: false },
+    ],
   });
-  await prisma.leaveRequest.create({
-    data: { studentId: id, type: "Casual Leave", fromDate: "2026-08-10", toDate: "2026-08-11", reason: "Family function", status: "Pending" },
+  await prisma.leaveRequest.createMany({
+    data: [
+      { studentId: id, type: "Casual Leave", fromDate: "2026-08-10", toDate: "2026-08-11", reason: "Family function", status: "Pending" },
+      { studentId: id, type: "Sick Leave", fromDate: "2026-07-20", toDate: "2026-07-21", reason: "Fever", status: "Approved" },
+    ],
   });
   await prisma.studentDocument.createMany({
     data: [
@@ -91,6 +105,11 @@ async function main() {
   });
   await prisma.examResult.createMany({
     data: [
+      { studentId: id, semester: "1-1", subject: "Mathematics-I", credits: 4, grade: "A", sgpa: 8.2 },
+      { studentId: id, semester: "1-2", subject: "Data Structures", credits: 4, grade: "A", sgpa: 8.4 },
+      { studentId: id, semester: "2-1", subject: "DBMS", credits: 4, grade: "A+", sgpa: 8.6 },
+      { studentId: id, semester: "2-2", subject: "Computer Networks", credits: 4, grade: "A", sgpa: 8.5 },
+      { studentId: id, semester: "3-1", subject: "Machine Learning", credits: 4, grade: "A+", sgpa: 8.9 },
       { studentId: id, semester: "3-2", subject: "Data Science", credits: 4, grade: "A", sgpa: 8.7 },
       { studentId: id, semester: "3-2", subject: "Operating Systems", credits: 4, grade: "A+", sgpa: 9.1 },
     ],
