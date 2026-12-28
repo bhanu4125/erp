@@ -59,6 +59,7 @@ model AttendanceRecord {
   date      String
   period    Int
   status    String
+  semester  String   @default("4-1")
   createdAt DateTime @default(now())
 }
 
@@ -87,6 +88,7 @@ model BookIssue {
   dueAt      String
   returnedAt String?
   fine       Float     @default(0)
+  renewals   Int       @default(0)
   createdAt  DateTime  @default(now())
 }
 

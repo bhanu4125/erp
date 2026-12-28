@@ -31,6 +31,79 @@ export const historyPatchSchema = z.object({
   marks: z.string().trim().min(1, "Marks / CGPA is required"),
 });
 
+export const attendanceQuerySchema = z.object({
+  subject: z.string().trim().optional(),
+  from: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  to: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  semester: z.string().trim().optional(),
+});
+
+export const feePaymentSchema = z.object({
+  semester: z.string().trim().min(1, "Semester is required"),
+  amount: z.number().positive("Amount must be positive"),
+  mode: z.enum(["UPI", "NetBanking", "Card"]),
+  category: z.string().trim().optional(),
+});
+
+export const bookPatchSchema = z.object({
+  id: z.string().min(1),
+  action: z.enum(["renew", "return"]),
+});
+
+export const noteCreateSchema = z.object({
+  subject: z.string().trim().min(1),
+  semester: z.string().trim().min(1),
+  title: z.string().trim().min(1),
+  faculty: z.string().trim().min(1),
+  fileUrl: z.string().trim().url().optional().or(z.literal("")),
+});
+
+export const notePatchSchema = z.object({
+  id: z.string().min(1),
+  bookmarked: z.boolean().optional(),
+  title: z.string().trim().min(1).optional(),
+});
+
+export const leaveCreateSchema = z.object({
+  type: z.string().trim().min(1),
+  fromDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  toDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  reason: z.string().trim().min(1),
+});
+
+export const leavePatchSchema = z.object({
+  id: z.string().min(1),
+  status: z.enum(["Approved", "Rejected", "Pending"]),
+});
+
+export const documentCreateSchema = z.object({
+  name: z.string().trim().min(1),
+  category: z.string().trim().min(1),
+  fileUrl: z.string().trim().optional(),
+});
+
+export const documentPatchSchema = z.object({
+  id: z.string().min(1),
+  verified: z.boolean().optional(),
+  name: z.string().trim().min(1).optional(),
+});
+
+export const bankPatchSchema = z.object({
+  bankName: z.string().trim().min(1),
+  bankAccount: z.string().trim().regex(/^\d{9,18}$/, "Account number must be 9-18 digits"),
+  bankIfsc: z.string().trim().regex(/^[A-Za-z]{4}0[A-Za-z0-9]{6}$/, "Enter a valid IFSC (e.g. SBIN0123456)"),
+});
+
+export const counsellingPostSchema = z.discriminatedUnion("kind", [
+  z.object({
+    kind: z.literal("session"),
+    mentorName: z.string().trim().min(1),
+    date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    remarks: z.string().trim().optional(),
+  }),
+  z.object({ kind: z.literal("chat"), body: z.string().trim().min(1) }),
+]);
+
 export type LoginInput = z.infer<typeof loginSchema>;
 export type ProfilePatchInput = z.infer<typeof profilePatchSchema>;
 export type HistoryPatchInput = z.infer<typeof historyPatchSchema>;

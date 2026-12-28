@@ -47,3 +47,4 @@
 - **LOC:** 2,813 lines in `src/` + `prisma/` (2,190 production + 623 test; 3,228 tracked lines excluding `package-lock.json`)
 - **Verification:** `npm run lint && npm run typecheck && npm test && npm run build` — all passing; GitHub Actions CI green on `main`
 - **Note:** LOC is below the ~5,500 stretch target — Phase 1 was delivered as a lean, fully typed foundation; Phase 2/3 tab/page implementations add the remaining volume.
+| #36 (GH #37) | `feat/attendance-api` | implement attendance API with filters and summary aggregation | Merged |
