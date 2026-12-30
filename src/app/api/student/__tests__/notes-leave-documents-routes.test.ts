@@ -57,6 +57,19 @@ describe("notes API", () => {
     expect((await postNote(jsonRequest({ subject: "", semester: "", title: "", faculty: "" }))).status).toBe(400);
     expect((await patchNote(jsonRequest({ id: "n1", bookmarked: true }))).status).toBe(200);
   });
+
+  it("filters by bookmarked and toggles when no value is given", async () => {
+    const { prisma } = await import("@/lib/prisma");
+    const findMany = prisma.studyNote.findMany as unknown as { mock: { calls: unknown[][] } };
+    await getNotes(new Request("http://localhost/api/student/notes?bookmarked=true&semester=4-1"));
+    const where = (findMany.mock.calls.at(-1)?.[0] as { where: Record<string, unknown> }).where;
+    expect(where.bookmarked).toBe(true);
+    expect(where.semester).toBe("4-1");
+    const res = await patchNote(jsonRequest({ id: "n1" }));
+    expect(res.status).toBe(200);
+    const data = (await res.json()) as { note: { bookmarked?: boolean } };
+    expect(data.note.bookmarked).toBe(true);
+  });
 });
 
 describe("leave API", () => {
