@@ -109,24 +109,30 @@ async function main() {
   });
   await prisma.examResult.createMany({
     data: [
-      { studentId: id, semester: "1-1", subject: "Mathematics-I", credits: 4, grade: "A", sgpa: 8.2 },
-      { studentId: id, semester: "1-2", subject: "Data Structures", credits: 4, grade: "A", sgpa: 8.4 },
-      { studentId: id, semester: "2-1", subject: "DBMS", credits: 4, grade: "A+", sgpa: 8.6 },
-      { studentId: id, semester: "2-2", subject: "Computer Networks", credits: 4, grade: "A", sgpa: 8.5 },
-      { studentId: id, semester: "3-1", subject: "Machine Learning", credits: 4, grade: "A+", sgpa: 8.9 },
-      { studentId: id, semester: "3-2", subject: "Data Science", credits: 4, grade: "A", sgpa: 8.7 },
-      { studentId: id, semester: "3-2", subject: "Operating Systems", credits: 4, grade: "A+", sgpa: 9.1 },
+      { studentId: id, semester: "1-1", subject: "Mathematics-I", credits: 4, grade: "A", sgpa: 8.2, internal: 26, external: 58, totalMarks: 84 },
+      { studentId: id, semester: "1-2", subject: "Data Structures", credits: 4, grade: "A", sgpa: 8.4, internal: 27, external: 60, totalMarks: 87 },
+      { studentId: id, semester: "2-1", subject: "DBMS", credits: 4, grade: "A+", sgpa: 8.6, internal: 28, external: 63, totalMarks: 91 },
+      { studentId: id, semester: "2-2", subject: "Computer Networks", credits: 4, grade: "A", sgpa: 8.5, internal: 27, external: 59, totalMarks: 86 },
+      { studentId: id, semester: "3-1", subject: "Machine Learning", credits: 4, grade: "A+", sgpa: 8.9, internal: 29, external: 66, totalMarks: 95 },
+      { studentId: id, semester: "3-2", subject: "Data Science", credits: 4, grade: "A", sgpa: 8.7, internal: 28, external: 61, totalMarks: 89 },
+      { studentId: id, semester: "3-2", subject: "Operating Systems", credits: 4, grade: "A+", sgpa: 9.1, internal: 29, external: 68, totalMarks: 97 },
     ],
   });
-  await prisma.examNotification.upsert({
-    where: { id: "seed-exam-notification" },
-    update: {},
-    create: { id: "seed-exam-notification", title: "Mid Examinations — 4-1", semester: "4-1", examDate: "2026-09-14", venue: "VVIT Main Block" },
+  await prisma.examNotification.createMany({
+    data: [
+      { id: "seed-exam-notification", title: "Mid Examinations — 4-1", semester: "4-1", category: "Circular", examDate: "2026-09-14", venue: "VVIT Main Block", hallTicketAvailable: true },
+      { id: "seed-exam-fee", title: "JNTUK Exam Fee Payment — 4-1", semester: "4-1", category: "Fee Deadline", examDate: "2026-09-20", venue: "Online (Student Portal)", feeDeadline: "2026-09-10" },
+      { id: "seed-exam-semester", title: "Semester End Examinations Circular", semester: "4-1", category: "Circular", examDate: "2026-11-02", venue: "VVIT Main Block", feeDeadline: "2026-10-15" },
+    ],
   });
-  await prisma.examRoutine.upsert({
-    where: { id: "seed-exam-routine" },
-    update: {},
-    create: { id: "seed-exam-routine", subject: "Machine Learning", semester: "4-1", examDate: "2026-09-14", time: "10:00 AM", hall: "Room 204" },
+  await prisma.examRoutine.createMany({
+    data: [
+      { id: "seed-exam-routine", subject: "Machine Learning", semester: "4-1", session: "Mid-1", examDate: "2026-09-14", time: "10:00 AM", hall: "Room 204", seatNo: "D-17" },
+      { id: "seed-routine-web", subject: "Web Technologies", semester: "4-1", session: "Mid-1", examDate: "2026-09-16", time: "10:00 AM", hall: "Room 204", seatNo: "D-17" },
+      { id: "seed-routine-compiler", subject: "Compiler Design", semester: "4-1", session: "Mid-2", examDate: "2026-10-26", time: "10:00 AM", hall: "Room 305", seatNo: "D-04" },
+      { id: "seed-routine-sem-ml", subject: "Machine Learning", semester: "4-1", session: "Semester", examDate: "2026-11-02", time: "10:00 AM", hall: "Room 204", seatNo: "D-17" },
+      { id: "seed-routine-sem-cloud", subject: "Cloud Computing", semester: "4-1", session: "Semester", examDate: "2026-11-04", time: "10:00 AM", hall: "Room 305", seatNo: "D-04" },
+    ],
   });
   await prisma.surveyResponse.createMany({
     data: [
