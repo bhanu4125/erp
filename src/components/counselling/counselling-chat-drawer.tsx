@@ -9,6 +9,7 @@ export interface ChatMessageInput {
   id: string;
   sender: string;
   body: string;
+  createdAt?: string;
 }
 
 interface CounsellingChatDrawerProps {
@@ -16,9 +17,19 @@ interface CounsellingChatDrawerProps {
   onClose: () => void;
   messages: ChatMessageInput[];
   onSent: (message: ChatMessageInput) => void;
+  /** Called with a temporary bubble before the server responds (optimistic UI). */
+  onOptimistic?: (message: ChatMessageInput) => void;
+  endpoint?: string;
 }
 
-export function CounsellingChatDrawer({ open, onClose, messages, onSent }: CounsellingChatDrawerProps) {
+export function formatMessageTime(createdAt: string | undefined): string {
+  if (!createdAt) return "";
+  const date = new Date(createdAt);
+  if (Number.isNaN(date.getTime())) return createdAt.slice(0, 16);
+  return date.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+}
+
+export function CounsellingChatDrawer({ open, onClose, messages, onSent, onOptimistic, endpoint = "/api/chat" }: CounsellingChatDrawerProps) {
   const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
 
@@ -26,19 +37,24 @@ export function CounsellingChatDrawer({ open, onClose, messages, onSent }: Couns
     e.preventDefault();
     const body = draft.trim();
     if (!body) return;
+    const optimistic: ChatMessageInput = { id: `temp-${Date.now()}`, sender: "student", body, createdAt: new Date().toISOString() };
+    if (onOptimistic) {
+      onOptimistic(optimistic);
+      setDraft("");
+    }
     setSending(true);
     try {
-      const res = await fetch("/api/student/counselling", {
+      const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kind: "chat", body }),
+        body: JSON.stringify(endpoint === "/api/chat" ? { body } : { kind: "chat", body }),
       });
       const data = (await res.json().catch(() => null)) as { message?: ChatMessageInput } | null;
       if (res.ok && data?.message) {
         onSent(data.message);
-        setDraft("");
+        if (!onOptimistic) setDraft("");
       }
-    } catch { /* keep draft */ } finally {
+    } catch { /* keep draft / optimistic bubble */ } finally {
       setSending(false);
     }
   }
@@ -65,8 +81,9 @@ export function CounsellingChatDrawer({ open, onClose, messages, onSent }: Couns
             </div>
             <div className="flex-1 space-y-3 overflow-y-auto p-4">
               {messages.map((m) => (
-                <div key={m.id} className={cn("max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm", m.sender === "student" ? "ml-auto bg-tabActive text-white" : "bg-stepperPanel text-slate-800")}>
-                  {m.body}
+                <div key={m.id} className={cn("max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm", m.sender === "student" ? "ml-auto bg-tabActive text-white" : "bg-stepperPanel text-slate-800", m.id.startsWith("temp-") && "opacity-70")}>
+                  <p>{m.body}</p>
+                  {m.createdAt ? <p className={cn("mt-1 text-right text-[10px]", m.sender === "student" ? "text-white/80" : "text-slate-400")}>{formatMessageTime(m.createdAt)}</p> : null}
                 </div>
               ))}
               {messages.length === 0 ? <p className="text-center text-sm text-slate-500">No messages yet. Say hello to your counsellor.</p> : null}
