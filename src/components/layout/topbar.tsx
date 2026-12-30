@@ -1,9 +1,10 @@
 "use client";
 
-import { ChevronDown, LogOut, Menu, MessageCircle, Settings, User } from "lucide-react";
+import { ChevronDown, LogOut, Menu, Settings, User } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { CounsellorChatLauncher } from "@/components/counselling/counsellor-chat-launcher";
 import { NotificationCenter } from "@/components/notifications/notification-center";
 import { DEMO_STUDENT } from "@/lib/types";
 
@@ -42,9 +43,7 @@ export function Topbar({ onMenuClick, studentName = DEMO_STUDENT.name, unreadCou
         {studentName}
       </p>
 
-      <Link href="/dashboard/student-counsellor" aria-label="Open counsellor chat" className="relative rounded-full p-2 hover:bg-slate-100">
-        <MessageCircle className="h-5 w-5 text-slate-700" />
-      </Link>
+      <CounsellorChatLauncher />
 
       <span data-unread-count={liveUnread} className="contents">
         <NotificationCenter onUnreadChange={setLiveUnread} />
