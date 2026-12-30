@@ -175,8 +175,13 @@ async function main() {
       { id: "seed-ev-gandhi", title: "Gandhi Jayanti Holiday", date: "2026-10-02", category: "Holiday", description: "College holiday" },
     ],
   });
-  await prisma.notification.create({
-    data: { studentId: id, title: "Welcome to VVIT ERP", message: "Your profile for 2026-27 is active.", read: false },
+  await prisma.notification.createMany({
+    data: [
+      { studentId: id, title: "Welcome to VVIT ERP", message: "Your profile for 2026-27 is active.", read: false },
+      { studentId: id, title: "Mid-1 Exam Hall Tickets Available", message: "Download your hall ticket for the Mid-1 examinations from Exam Notifications.", read: false },
+      { studentId: id, title: "Fee Receipt Generated", message: "Your tuition fee receipt for semester 4-1 is ready in Fees.", read: true },
+      { studentId: id, title: "Attendance Shortage Alert", message: "Your Web Technologies attendance is below 75%. Please attend upcoming classes.", read: false },
+    ],
   });
   await prisma.chatMessage.create({
     data: { studentId: id, sender: "counsellor", body: "Hello, please upload your income certificate." },
