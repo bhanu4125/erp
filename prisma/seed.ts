@@ -90,7 +90,7 @@ async function main() {
   await prisma.leaveRequest.createMany({
     data: [
       { studentId: id, type: "Casual Leave", fromDate: "2026-08-10", toDate: "2026-08-11", reason: "Family function", status: "Pending" },
-      { studentId: id, type: "Sick Leave", fromDate: "2026-07-20", toDate: "2026-07-21", reason: "Fever", status: "Approved" },
+      { studentId: id, type: "Sick Leave", fromDate: "2026-07-20", toDate: "2026-07-21", reason: "Fever", attachmentName: "medical-certificate.pdf", status: "Approved" },
     ],
   });
   await prisma.studentDocument.createMany({

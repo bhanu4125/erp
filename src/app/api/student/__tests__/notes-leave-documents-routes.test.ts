@@ -20,8 +20,9 @@ vi.mock("@/lib/prisma", () => ({
     leaveRequest: {
       findMany: vi.fn(async () => [{ id: "l1", type: "Casual Leave" }]),
       create: vi.fn(async (args: { data: Record<string, unknown> }) => ({ id: "l2", status: "Pending", ...args.data })),
-      findFirst: vi.fn(async () => ({ id: "l1" })),
+      findFirst: vi.fn(async () => ({ id: "l1", status: "Pending" })),
       update: vi.fn(async (args: { data: Record<string, unknown> }) => ({ id: "l1", ...args.data })),
+      delete: vi.fn(async () => ({ id: "l1" })),
     },
     studentDocument: {
       findMany: vi.fn(async () => [{ id: "d1", name: "Aadhaar" }]),
@@ -33,7 +34,7 @@ vi.mock("@/lib/prisma", () => ({
 }));
 
 import { GET as getNotes, POST as postNote, PATCH as patchNote } from "../notes/route";
-import { GET as getLeaves, POST as postLeave, PATCH as patchLeave } from "../leave/route";
+import { GET as getLeaves, POST as postLeave, PATCH as patchLeave, DELETE as deleteLeave } from "../leave/route";
 import { GET as getDocs, POST as postDoc, PATCH as patchDoc } from "../documents/route";
 import { createToken } from "@/lib/auth";
 
@@ -78,6 +79,14 @@ describe("leave API", () => {
     expect((await postLeave(jsonRequest({ type: "Sick Leave", fromDate: "2026-08-10", toDate: "2026-08-11", reason: "Fever" }))).status).toBe(201);
     expect((await postLeave(jsonRequest({ type: "Sick Leave", fromDate: "2026-08-12", toDate: "2026-08-11", reason: "Fever" }))).status).toBe(400);
     expect((await patchLeave(jsonRequest({ id: "l1", status: "Approved" }))).status).toBe(200);
+  });
+
+  it("accepts Medical/Personal/On-Duty with attachment, rejects bad types and withdraws pending", async () => {
+    expect((await postLeave(jsonRequest({ type: "Medical", fromDate: "2026-08-10", toDate: "2026-08-11", reason: "Fever", attachmentName: "cert.pdf" }))).status).toBe(201);
+    expect((await postLeave(jsonRequest({ type: "On-Duty", fromDate: "2026-08-10", toDate: "2026-08-11", reason: "Hackathon" }))).status).toBe(201);
+    expect((await postLeave(jsonRequest({ type: "Vacation", fromDate: "2026-08-10", toDate: "2026-08-11", reason: "Fun" }))).status).toBe(400);
+    expect((await deleteLeave(new Request("http://localhost/api/student/leave?id=l1", { method: "DELETE" }))).status).toBe(200);
+    expect((await deleteLeave(new Request("http://localhost/api/student/leave", { method: "DELETE" }))).status).toBe(400);
   });
 });
 
