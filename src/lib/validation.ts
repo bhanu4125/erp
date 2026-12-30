@@ -19,7 +19,9 @@ export const profilePatchSchema = z.object({
   email: z.string().trim().email().optional(),
   address: z.string().trim().max(500).optional(),
   avatarUrl: z.string().trim().max(2_000_000).nullable().optional(),
+  bankHolder: z.string().trim().max(120).optional(),
   bankName: z.string().trim().max(120).optional(),
+  bankBranch: z.string().trim().max(120).optional(),
   bankAccount: z.string().trim().max(40).optional(),
   bankIfsc: z.string().trim().max(20).optional(),
 });
@@ -98,7 +100,9 @@ export const documentPatchSchema = z.object({
 });
 
 export const bankPatchSchema = z.object({
+  bankHolder: z.string().trim().max(120).optional(),
   bankName: z.string().trim().min(1),
+  bankBranch: z.string().trim().max(120).optional(),
   bankAccount: z.string().trim().regex(/^\d{9,18}$/, "Account number must be 9-18 digits"),
   bankIfsc: z.string().trim().regex(/^[A-Za-z]{4}0[A-Za-z0-9]{6}$/, "Enter a valid IFSC (e.g. SBIN0123456)"),
 });

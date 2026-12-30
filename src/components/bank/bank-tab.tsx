@@ -1,25 +1,26 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Landmark, Pencil } from "lucide-react";
+import { Eye, EyeOff, Landmark, Pencil } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ProfileTabsNav } from "@/components/profile/profile-tabs-nav";
+import { maskAccount } from "@/lib/bank";
 import { BankEditModal, type BankInput } from "./bank-edit-modal";
 
+export { maskAccount } from "@/lib/bank";
+
 export const FALLBACK_BANK: BankInput = {
+  bankHolder: "TUMMA BHANU VENKATA PAVAN REDDY",
   bankName: "State Bank of India",
+  bankBranch: "VVIT Campus Branch, Guntur",
   bankAccount: "37482910564",
   bankIfsc: "SBIN0123456",
 };
 
-export function maskAccount(account: string): string {
-  if (account.length <= 4) return account;
-  return `${"•".repeat(Math.max(0, account.length - 4))}${account.slice(-4)}`;
-}
-
 export function BankTab() {
   const [bank, setBank] = useState<BankInput>(FALLBACK_BANK);
   const [editOpen, setEditOpen] = useState(false);
+  const [showAccount, setShowAccount] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -34,9 +35,11 @@ export function BankTab() {
   }, []);
 
   const rows: Array<[string, string]> = [
+    ["Account Holder", bank.bankHolder || "Not added yet"],
     ["Bank Name", bank.bankName || "Not added yet"],
-    ["Account Number", bank.bankAccount ? maskAccount(bank.bankAccount) : "Not added yet"],
+    ["Branch", bank.bankBranch || "Not added yet"],
     ["IFSC", bank.bankIfsc || "Not added yet"],
+    ["Account Number", bank.bankAccount ? (showAccount ? bank.bankAccount : maskAccount(bank.bankAccount)) : "Not added yet"],
   ];
 
   return (
@@ -60,6 +63,13 @@ export function BankTab() {
             <div key={label} className="rounded-xl bg-stepperPanel p-4">
               <dt className="text-xs font-bold uppercase tracking-wide text-slate-500">{label}</dt>
               <dd className="mt-1 break-all font-serif text-base font-bold text-academicNavy">{value}</dd>
+              {label === "Account Number" && bank.bankAccount ? (
+                <button type="button" onClick={() => setShowAccount((v) => !v)} aria-pressed={showAccount} aria-label={showAccount ? "Hide account number" : "Show account number"}
+                  className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-cardBorder bg-white px-2.5 py-1 text-xs font-bold hover:bg-slate-50">
+                  {showAccount ? <EyeOff className="h-3.5 w-3.5" aria-hidden /> : <Eye className="h-3.5 w-3.5" aria-hidden />}
+                  {showAccount ? "Hide" : "Show"}
+                </button>
+              ) : null}
             </div>
           ))}
         </dl>

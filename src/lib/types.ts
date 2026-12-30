@@ -14,7 +14,9 @@ export interface StudentProfile {
   email: string;
   address: string;
   avatarUrl: string | null;
+  bankHolder: string;
   bankName: string;
+  bankBranch: string;
   bankAccount: string;
   bankIfsc: string;
   collegeInfo: string;
@@ -64,7 +66,9 @@ export const FALLBACK_PROFILE: StudentProfile = {
   email: DEMO_STUDENT.email,
   address: "Guntur, Andhra Pradesh",
   avatarUrl: null,
+  bankHolder: "",
   bankName: "",
+  bankBranch: "",
   bankAccount: "",
   bankIfsc: "",
   collegeInfo: "",
