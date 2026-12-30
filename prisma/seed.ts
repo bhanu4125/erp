@@ -156,6 +156,16 @@ async function main() {
       { studentId: id, title: "Web Technologies - React Hooks Quiz", subject: "Web Technologies", total: 5, status: "Not Started", durationMinutes: 20, startsAt: "2027-01-10", endsAt: "2027-01-20" },
     ],
   });
+  await prisma.academicEvent.createMany({
+    data: [
+      { id: "seed-ev-commence", title: "Semester 4-1 Commences", date: "2026-08-03", category: "Academic", description: "Classes begin for Batch 2023-27" },
+      { id: "seed-ev-independence", title: "Independence Day Holiday", date: "2026-08-15", category: "Holiday", description: "College holiday" },
+      { id: "seed-ev-ml-assignment", title: "ML Assignment - Unit 1", date: "2026-09-05", category: "Assignment", description: "Submit regression report" },
+      { id: "seed-ev-mid1", title: "Mid-1 Examinations Begin", date: "2026-09-14", category: "Exam", description: "Mid-1 schedule starts" },
+      { id: "seed-ev-fest", title: "Tech Fest - InnovateX", date: "2026-09-21", category: "Fest", description: "Annual technical fest" },
+      { id: "seed-ev-gandhi", title: "Gandhi Jayanti Holiday", date: "2026-10-02", category: "Holiday", description: "College holiday" },
+    ],
+  });
   await prisma.notification.create({
     data: { studentId: id, title: "Welcome to VVIT ERP", message: "Your profile for 2026-27 is active.", read: false },
   });

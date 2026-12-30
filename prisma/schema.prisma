@@ -223,6 +223,15 @@ model OnlineTest {
   createdAt       DateTime @default(now())
 }
 
+model AcademicEvent {
+  id          String   @id @default(cuid())
+  title       String
+  date        String
+  category    String
+  description String   @default("")
+  createdAt   DateTime @default(now())
+}
+
 model Notification {
   id        String   @id @default(cuid())
   studentId String
