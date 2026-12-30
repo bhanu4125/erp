@@ -87,7 +87,8 @@ export const leavePatchSchema = z.object({
 export const documentCreateSchema = z.object({
   name: z.string().trim().min(1),
   category: z.string().trim().min(1),
-  fileUrl: z.string().trim().optional(),
+  // Link URL or base64 data URL from the upload preview (size-capped).
+  fileUrl: z.string().trim().max(2_000_000).optional(),
 });
 
 export const documentPatchSchema = z.object({

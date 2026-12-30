@@ -29,13 +29,14 @@ vi.mock("@/lib/prisma", () => ({
       create: vi.fn(async (args: { data: Record<string, unknown> }) => ({ id: "d2", verified: false, ...args.data })),
       findFirst: vi.fn(async () => ({ id: "d1" })),
       update: vi.fn(async (args: { data: Record<string, unknown> }) => ({ id: "d1", ...args.data })),
+      deleteMany: vi.fn(async () => ({ count: 1 })),
     },
   },
 }));
 
 import { GET as getNotes, POST as postNote, PATCH as patchNote } from "../notes/route";
 import { GET as getLeaves, POST as postLeave, PATCH as patchLeave, DELETE as deleteLeave } from "../leave/route";
-import { GET as getDocs, POST as postDoc, PATCH as patchDoc } from "../documents/route";
+import { GET as getDocs, POST as postDoc, PATCH as patchDoc, DELETE as deleteDoc } from "../documents/route";
 import { createToken } from "@/lib/auth";
 
 function jsonRequest(body: unknown): Request {
@@ -96,6 +97,9 @@ describe("documents API", () => {
     expect((await postDoc(jsonRequest({ name: "Bonafide", category: "Academic" }))).status).toBe(201);
     expect((await postDoc(jsonRequest({ name: "", category: "Academic" }))).status).toBe(400);
     expect((await patchDoc(jsonRequest({ id: "d1", verified: true }))).status).toBe(200);
+    expect((await postDoc(jsonRequest({ name: "Aadhaar", category: "Identity", fileUrl: "data:image/png;base64,AAAA" }))).status).toBe(201);
+    expect((await deleteDoc(new Request("http://localhost/api/student/documents?id=d1", { method: "DELETE" }))).status).toBe(200);
+    expect((await deleteDoc(new Request("http://localhost/api/student/documents", { method: "DELETE" }))).status).toBe(400);
   });
 
   it("all three return 401 without a session", async () => {

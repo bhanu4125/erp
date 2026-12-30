@@ -95,9 +95,11 @@ async function main() {
   });
   await prisma.studentDocument.createMany({
     data: [
+      { studentId: id, name: "SSC Memo", category: "Academic", verified: true },
+      { studentId: id, name: "Intermediate Memo", category: "Academic", verified: true },
       { studentId: id, name: "Aadhaar Card", category: "Identity", verified: true },
-      { studentId: id, name: "SSC Marks Memo", category: "Academic", verified: true },
-      { studentId: id, name: "Income Certificate", category: "Fee", verified: false },
+      { studentId: id, name: "College ID", category: "Identity", verified: false },
+      { studentId: id, name: "Bonafide Certificate", category: "Academic", verified: false },
     ],
   });
   await prisma.counsellingSession.create({
