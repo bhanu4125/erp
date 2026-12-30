@@ -140,8 +140,21 @@ async function main() {
   await prisma.internship.create({
     data: { studentId: id, company: "Tech Mahindra", role: "Software Intern", status: "Completed", stipend: 15000 },
   });
-  await prisma.onlineTest.create({
-    data: { studentId: id, title: "Aptitude Mock Test 1", subject: "Aptitude", score: 72, total: 100, status: "Completed" },
+  await prisma.onlineTest.createMany({
+    data: [
+      { studentId: id, title: "Aptitude Mock Test 1", subject: "Aptitude", score: 72, total: 100, status: "Completed", durationMinutes: 60, startsAt: "2026-08-01", endsAt: "2026-08-01" },
+      {
+        studentId: id, title: "Machine Learning - Unit 1 Quiz", subject: "Machine Learning", total: 5, status: "Not Started", durationMinutes: 30, startsAt: "2026-08-03", endsAt: "2026-12-31",
+        questionsJson: JSON.stringify([
+          { id: "q1", question: "Which algorithm is supervised?", options: ["K-Means", "Linear Regression", "PCA", "Apriori"], correctIndex: 1 },
+          { id: "q2", question: "What does overfitting mean?", options: ["High bias", "Memorising training data", "Too few features", "Slow training"], correctIndex: 1 },
+          { id: "q3", question: "Which metric suits imbalanced classification?", options: ["Accuracy", "MSE", "F1-score", "SSE"], correctIndex: 2 },
+          { id: "q4", question: "K-Means needs which input upfront?", options: ["Number of clusters", "Labels", "Learning rate", "Epochs"], correctIndex: 0 },
+          { id: "q5", question: "Gradient descent minimises what?", options: ["Weights", "Loss function", "Dataset size", "Features"], correctIndex: 1 },
+        ]),
+      },
+      { studentId: id, title: "Web Technologies - React Hooks Quiz", subject: "Web Technologies", total: 5, status: "Not Started", durationMinutes: 20, startsAt: "2027-01-10", endsAt: "2027-01-20" },
+    ],
   });
   await prisma.notification.create({
     data: { studentId: id, title: "Welcome to VVIT ERP", message: "Your profile for 2026-27 is active.", read: false },

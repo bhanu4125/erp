@@ -207,15 +207,20 @@ model Internship {
 }
 
 model OnlineTest {
-  id        String   @id @default(cuid())
-  studentId String
-  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
-  title     String
-  subject   String
-  score     Float?
-  total     Int      @default(100)
-  status    String   @default("Not Started")
-  createdAt DateTime @default(now())
+  id              String   @id @default(cuid())
+  studentId       String
+  student         Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  title           String
+  subject         String
+  score           Float?
+  total           Int      @default(100)
+  status          String   @default("Not Started")
+  durationMinutes Int      @default(60)
+  startsAt        String   @default("")
+  endsAt          String   @default("")
+  questionsJson   String   @default("[]")
+  answersJson     String   @default("{}")
+  createdAt       DateTime @default(now())
 }
 
 model Notification {
