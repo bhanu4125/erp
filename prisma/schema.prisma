@@ -200,6 +200,8 @@ model Achievement {
   category  String
   date      String
   description String @default("")
+  issuer      String @default("")
+  certificateUrl String @default("")
   createdAt DateTime @default(now())
 }
 
@@ -211,6 +213,10 @@ model Internship {
   role      String
   status    String   @default("Applied")
   stipend   Float    @default(0)
+  mode      String   @default("Remote")
+  duration  String   @default("")
+  vivaStatus String  @default("Pending")
+  offerLetterName String @default("")
   createdAt DateTime @default(now())
 }
 
