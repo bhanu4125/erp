@@ -21,6 +21,8 @@ vi.mock("@/lib/prisma", () => ({
     bookIssue: { findMany: vi.fn(async () => [{ returnedAt: null }]) },
     leaveRequest: { findMany: vi.fn(async () => [{ status: "Pending" }]) },
     examRoutine: { findFirst: vi.fn(async () => ({ subject: "ML", examDate: "2026-09-14" })) },
+    studentDocument: { findMany: vi.fn(async () => [{ id: "d1", name: "Aadhaar", verified: true, createdAt: "2026-07-01" }]) },
+    studyNote: { findMany: vi.fn(async () => [{ id: "n1", title: "ML Unit 1", subject: "ML", createdAt: "2026-07-02" }]) },
     achievement: { findMany: vi.fn(async () => [{ id: "a1" }]) },
     internship: { findMany: vi.fn(async () => [{ id: "i1" }]) },
     counsellingSession: {
@@ -68,10 +70,15 @@ describe("summary API", () => {
   it("aggregates attendance, fees, sgpa and counts", async () => {
     const res = await getSummary();
     expect(res.status).toBe(200);
-    const data = (await res.json()) as { summary: { attendancePercentage: number; semesters: Array<{ sgpa: number }>; activeBooks: number } };
+    const data = (await res.json()) as { summary: { attendancePercentage: number; semesters: Array<{ sgpa: number }>; activeBooks: number; cgpa: number; pendingFees: number; documents: { total: number; verified: number }; recentActivity: Array<{ kind: string }>; attendanceBreakdown: { present: number } } };
     expect(data.summary.attendancePercentage).toBe(100);
     expect(data.summary.semesters[0]?.sgpa).toBe(8.8);
     expect(data.summary.activeBooks).toBe(1);
+    expect(data.summary.cgpa).toBe(8.8);
+    expect(data.summary.pendingFees).toBe(0);
+    expect(data.summary.documents).toEqual({ total: 1, verified: 1 });
+    expect(data.summary.attendanceBreakdown.present).toBe(1);
+    expect(data.summary.recentActivity.map((a) => a.kind)).toContain("document");
   });
 });
 
