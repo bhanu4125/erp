@@ -3,10 +3,12 @@
 import { useState } from "react";
 import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/toast/toast-provider";
+import { COUNSELLOR_PROFILE } from "@/lib/counselling";
 
 export interface CounsellingSessionInput {
   id: string;
   mentorName: string;
+  topic?: string;
   date: string;
   remarks: string;
   status: string;
@@ -20,9 +22,10 @@ interface CounsellingSessionModalProps {
 
 export function CounsellingSessionModal({ open, onClose, onAdded }: CounsellingSessionModalProps) {
   const { showToast } = useToast();
-  const [mentorName, setMentorName] = useState("Dr. K. Sravani");
+  const [mentorName] = useState(COUNSELLOR_PROFILE.name);
+  const [topic, setTopic] = useState("");
   const [date, setDate] = useState("");
-  const [remarks, setRemarks] = useState("");
+  const [notes, setNotes] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -35,13 +38,13 @@ export function CounsellingSessionModal({ open, onClose, onAdded }: CounsellingS
       const res = await fetch("/api/student/counselling", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kind: "session", mentorName: mentorName.trim(), date, remarks: remarks.trim() }),
+        body: JSON.stringify({ kind: "session", mentorName: mentorName.trim(), topic: topic.trim(), date, remarks: notes.trim() }),
       });
       const data = (await res.json().catch(() => null)) as { session?: CounsellingSessionInput; error?: string } | null;
       if (!res.ok || !data?.session) { setError(data?.error ?? "Could not schedule the session."); return; }
       onAdded(data.session);
       showToast("Success", "Counselling session scheduled!");
-      setRemarks(""); setDate("");
+      setNotes(""); setTopic(""); setDate("");
       onClose();
     } catch {
       setError("Network error. Please try again.");
@@ -55,12 +58,15 @@ export function CounsellingSessionModal({ open, onClose, onAdded }: CounsellingS
   return (
     <Modal open={open} onClose={onClose} title="Request Counselling Session">
       <form onSubmit={submit} className="space-y-3" noValidate>
-        <label className="block"><span className="mb-1 block text-sm font-medium text-slate-700">Mentor</span>
-          <input value={mentorName} onChange={(e) => setMentorName(e.target.value)} className={field} /></label>
+        <p className="rounded-lg bg-stepperPanel px-3 py-2 text-sm text-slate-700">
+          Counsellor: <b className="text-academicNavy">{mentorName}</b> · {COUNSELLOR_PROFILE.department}
+        </p>
         <label className="block"><span className="mb-1 block text-sm font-medium text-slate-700">Preferred date</span>
           <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className={field} /></label>
-        <label className="block"><span className="mb-1 block text-sm font-medium text-slate-700">What would you like to discuss?</span>
-          <textarea value={remarks} onChange={(e) => setRemarks(e.target.value)} rows={3} className={field} /></label>
+        <label className="block"><span className="mb-1 block text-sm font-medium text-slate-700">Topic</span>
+          <input value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="e.g. SGPA improvement plan" className={field} /></label>
+        <label className="block"><span className="mb-1 block text-sm font-medium text-slate-700">Notes</span>
+          <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} placeholder="What would you like to discuss?" className={field} /></label>
         {error ? <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p> : null}
         <div className="flex justify-end gap-2 pt-1">
           <button type="button" onClick={onClose} className="rounded-lg border border-cardBorder px-4 py-2 text-sm font-semibold hover:bg-slate-50">Cancel</button>

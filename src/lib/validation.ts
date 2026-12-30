@@ -111,6 +111,7 @@ export const counsellingPostSchema = z.discriminatedUnion("kind", [
   z.object({
     kind: z.literal("session"),
     mentorName: z.string().trim().min(1),
+    topic: z.string().trim().max(200).optional(),
     date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     remarks: z.string().trim().optional(),
   }),
