@@ -3,11 +3,12 @@ import { computeSubjectStats, overallPercentage } from "@/lib/attendance";
 import { buildFeeBreakdown } from "@/lib/fees";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser, unauthorized } from "@/lib/server-auth";
+import { attendanceBreakdown, buildRecentActivity, computeCGPA } from "@/lib/summary";
 
 export async function GET() {
   const user = getSessionUser();
   if (!user) return unauthorized();
-  const [attendance, fees, results, books, leaves, routine, achievements, internships, student] = await Promise.all([
+  const [attendance, fees, results, books, leaves, routine, achievements, internships, student, documents, notes, sessions] = await Promise.all([
     prisma.attendanceRecord.findMany({ where: { studentId: user.id } }),
     prisma.feeRecord.findMany({ where: { studentId: user.id } }),
     prisma.examResult.findMany({ where: { studentId: user.id }, orderBy: { semester: "asc" } }),
@@ -17,6 +18,9 @@ export async function GET() {
     prisma.achievement.findMany({ where: { studentId: user.id } }),
     prisma.internship.findMany({ where: { studentId: user.id } }),
     prisma.student.findUnique({ where: { id: user.id } }),
+    prisma.studentDocument.findMany({ where: { studentId: user.id } }),
+    prisma.studyNote.findMany({ where: { studentId: user.id } }),
+    prisma.counsellingSession.findMany({ where: { studentId: user.id } }),
   ]);
 
   const stats = computeSubjectStats(attendance);
@@ -36,11 +40,17 @@ export async function GET() {
   return NextResponse.json({
     summary: {
       attendancePercentage: overallPercentage(stats),
+      attendanceBreakdown: attendanceBreakdown(attendance),
       perSubject: stats,
       feeBreakdown,
+      pendingFees: feeBreakdown?.netPayable ?? 0,
       semesters,
+      cgpa: computeCGPA(semesters),
       activeBooks: books.filter((b) => !b.returnedAt).length,
       pendingLeaves: leaves.filter((l) => l.status === "Pending").length,
+      documents: { total: documents.length, verified: documents.filter((d) => d.verified).length },
+      notesCount: notes.length,
+      recentActivity: buildRecentActivity({ leaves, books, documents, notes, sessions }),
       nextExam: routine,
       achievements: achievements.length,
       internships: internships.length,
