@@ -27,6 +27,16 @@ export async function POST(request: Request) {
   return NextResponse.json({ document }, { status: 201 });
 }
 
+export async function DELETE(request: Request) {
+  const user = getSessionUser();
+  if (!user) return unauthorized();
+  const id = new URL(request.url).searchParams.get("id");
+  if (!id) return NextResponse.json({ error: "Document id is required" }, { status: 400 });
+  const result = await prisma.studentDocument.deleteMany({ where: { id, studentId: user.id } });
+  if (result.count === 0) return NextResponse.json({ error: "Document not found" }, { status: 404 });
+  return NextResponse.json({ ok: true });
+}
+
 export async function PATCH(request: Request) {
   const user = getSessionUser();
   if (!user) return unauthorized();

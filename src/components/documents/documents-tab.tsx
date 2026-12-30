@@ -1,20 +1,26 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { BadgeCheck, Clock, FileCheck2, Plus } from "lucide-react";
+import { BadgeCheck, Clock, Eye, FileCheck2, Plus, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ProfileTabsNav } from "@/components/profile/profile-tabs-nav";
+import { useToast } from "@/components/toast/toast-provider";
 import { DocumentUploadModal, type DocumentInput } from "./document-upload-modal";
+import { DocumentViewerModal } from "./document-viewer-modal";
 
 export const FALLBACK_DOCUMENTS: DocumentInput[] = [
-  { id: "doc-1", name: "Aadhaar Card", category: "Identity", verified: true, fileUrl: "" },
-  { id: "doc-2", name: "SSC Marks Memo", category: "Academic", verified: true, fileUrl: "" },
-  { id: "doc-3", name: "Income Certificate", category: "Fee", verified: false, fileUrl: "" },
+  { id: "doc-1", name: "SSC Memo", category: "Academic", verified: true, fileUrl: "" },
+  { id: "doc-2", name: "Intermediate Memo", category: "Academic", verified: true, fileUrl: "" },
+  { id: "doc-3", name: "Aadhaar Card", category: "Identity", verified: true, fileUrl: "" },
+  { id: "doc-4", name: "College ID", category: "Identity", verified: false, fileUrl: "" },
+  { id: "doc-5", name: "Bonafide Certificate", category: "Academic", verified: false, fileUrl: "" },
 ];
 
 export function DocumentsTab() {
+  const { showToast } = useToast();
   const [documents, setDocuments] = useState<DocumentInput[]>(FALLBACK_DOCUMENTS);
   const [uploadOpen, setUploadOpen] = useState(false);
+  const [viewing, setViewing] = useState<DocumentInput | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -29,6 +35,21 @@ export function DocumentsTab() {
   }, []);
 
   const verifiedCount = documents.filter((d) => d.verified).length;
+
+  async function remove(doc: DocumentInput) {
+    try {
+      const res = await fetch(`/api/student/documents?id=${encodeURIComponent(doc.id)}`, { method: "DELETE" });
+      if (!res.ok) {
+        showToast("Could not delete", "The document could not be removed.");
+        return;
+      }
+      setDocuments((prev) => prev.filter((d) => d.id !== doc.id));
+      if (viewing?.id === doc.id) setViewing(null);
+      showToast("Success", "Document deleted!");
+    } catch {
+      showToast("Could not delete", "Network error. Please try again.");
+    }
+  }
 
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-5" data-upload-open={uploadOpen}>
@@ -62,12 +83,21 @@ export function DocumentsTab() {
                   </span>
                 )}
               </div>
+              <div className="mt-3 flex gap-2">
+                <button type="button" onClick={() => setViewing(doc)} aria-label={`View ${doc.name}`} className="inline-flex items-center gap-1.5 rounded-lg border border-cardBorder px-3 py-1.5 text-xs font-bold hover:bg-slate-50">
+                  <Eye className="h-3.5 w-3.5" aria-hidden /> View
+                </button>
+                <button type="button" onClick={() => void remove(doc)} aria-label={`Delete ${doc.name}`} className="inline-flex items-center gap-1.5 rounded-lg border border-cardBorder px-3 py-1.5 text-xs font-bold text-red-600 hover:bg-red-50">
+                  <Trash2 className="h-3.5 w-3.5" aria-hidden /> Delete
+                </button>
+              </div>
             </article>
           ))}
           {documents.length === 0 ? <p className="text-sm text-slate-500">No documents uploaded yet.</p> : null}
         </div>
       </section>
       <DocumentUploadModal open={uploadOpen} onClose={() => setUploadOpen(false)} onAdded={(d) => setDocuments((prev) => [d, ...prev])} />
+      <DocumentViewerModal open={viewing !== null} document={viewing} onClose={() => setViewing(null)} />
     </motion.div>
   );
 }
