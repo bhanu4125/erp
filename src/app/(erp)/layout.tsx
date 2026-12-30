@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Suspense, useState } from "react";
+import { CommandPaletteHost } from "@/components/command-palette/command-palette";
 import { Sidebar } from "@/components/layout/sidebar";
 import { Topbar } from "@/components/layout/topbar";
 import { LoginToastTrigger } from "@/components/toast/login-toast-trigger";
@@ -19,6 +20,7 @@ export default function ErpLayout({ children }: { children: React.ReactNode }) {
           <Suspense fallback={null}>
             <LoginToastTrigger />
           </Suspense>
+          <CommandPaletteHost />
           <motion.main
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
