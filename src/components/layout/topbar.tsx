@@ -1,9 +1,10 @@
 "use client";
 
-import { Bell, ChevronDown, LogOut, Menu, MessageCircle, Settings, User } from "lucide-react";
+import { ChevronDown, LogOut, Menu, MessageCircle, Settings, User } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { NotificationCenter } from "@/components/notifications/notification-center";
 import { DEMO_STUDENT } from "@/lib/types";
 
 interface TopbarProps {
@@ -15,6 +16,7 @@ interface TopbarProps {
 export function Topbar({ onMenuClick, studentName = DEMO_STUDENT.name, unreadCount = 1 }: TopbarProps) {
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [liveUnread, setLiveUnread] = useState(unreadCount);
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -44,12 +46,9 @@ export function Topbar({ onMenuClick, studentName = DEMO_STUDENT.name, unreadCou
         <MessageCircle className="h-5 w-5 text-slate-700" />
       </Link>
 
-      <button type="button" aria-label={`Notifications, ${unreadCount} unread`} className="relative rounded-full p-2 hover:bg-slate-100">
-        <Bell className="h-5 w-5 text-slate-700" />
-        {unreadCount > 0 ? (
-          <span aria-hidden className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-red-600 ring-2 ring-white" />
-        ) : null}
-      </button>
+      <span data-unread-count={liveUnread} className="contents">
+        <NotificationCenter onUnreadChange={setLiveUnread} />
+      </span>
 
       <div className="relative" ref={menuRef}>
         <button
