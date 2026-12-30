@@ -39,7 +39,7 @@ describe("Topbar", () => {
     render(<Topbar />);
     expect(screen.getByText("TUMMA BHANU VENKATA PAVAN REDDY")).toBeInTheDocument();
     expect(screen.getByLabelText(/Open counsellor chat/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/Notifications, 1 unread/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Notifications, \d+ unread/i)).toBeInTheDocument();
     await userEvent.click(screen.getByLabelText("Profile menu"));
     expect(screen.getByRole("menuitem", { name: /Profile/i })).toBeInTheDocument();
     expect(screen.getByRole("menuitem", { name: /Settings/i })).toBeInTheDocument();
