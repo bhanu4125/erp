@@ -24,7 +24,9 @@ model Student {
   email          String   @unique
   address        String   @default("")
   avatarUrl      String?
+  bankHolder     String   @default("")
   bankName       String   @default("")
+  bankBranch     String   @default("")
   bankAccount    String   @default("")
   bankIfsc       String   @default("")
   collegeInfo    String   @default("")

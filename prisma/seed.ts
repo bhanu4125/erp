@@ -26,9 +26,11 @@ async function main() {
       phone: "8309154114",
       email: "23bq1a05m7@vvit.net",
       address: "Guntur, Andhra Pradesh",
-      bankName: "",
-      bankAccount: "",
-      bankIfsc: "",
+      bankHolder: "TUMMA BHANU VENKATA PAVAN REDDY",
+      bankName: "State Bank of India",
+      bankBranch: "VVIT Campus Branch, Guntur",
+      bankAccount: "37482910564",
+      bankIfsc: "SBIN0123456",
     },
   });
 

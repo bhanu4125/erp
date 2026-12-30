@@ -8,7 +8,7 @@ export async function GET() {
   if (!user) return unauthorized();
   const student = await prisma.student.findUnique({
     where: { id: user.id },
-    select: { bankName: true, bankAccount: true, bankIfsc: true },
+    select: { bankHolder: true, bankName: true, bankBranch: true, bankAccount: true, bankIfsc: true },
   });
   if (!student) return NextResponse.json({ error: "Student not found" }, { status: 404 });
   return NextResponse.json({ bank: student });
@@ -25,7 +25,7 @@ export async function PATCH(request: Request) {
   const student = await prisma.student.update({
     where: { id: user.id },
     data: { ...parsed.data, bankIfsc: parsed.data.bankIfsc.toUpperCase() },
-    select: { bankName: true, bankAccount: true, bankIfsc: true },
+    select: { bankHolder: true, bankName: true, bankBranch: true, bankAccount: true, bankIfsc: true },
   });
   return NextResponse.json({ bank: student });
 }

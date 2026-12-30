@@ -12,7 +12,7 @@ vi.mock("next/headers", () => ({
 vi.mock("@/lib/prisma", () => ({
   prisma: {
     student: {
-      findUnique: vi.fn(async () => ({ bankName: "SBI", bankAccount: "37482910564", bankIfsc: "SBIN0123456", yearSemester: "4-1" })),
+      findUnique: vi.fn(async () => ({ bankHolder: "T B V P Reddy", bankName: "SBI", bankBranch: "Guntur", bankAccount: "37482910564", bankIfsc: "SBIN0123456", yearSemester: "4-1" })),
       update: vi.fn(async (args: { data: Record<string, unknown> }) => ({ ...(args.data as object) })),
     },
     attendanceRecord: { findMany: vi.fn(async () => [{ subject: "ML", date: "2026-08-03", period: 1, status: "PRESENT", semester: "4-1" }]) },
@@ -58,7 +58,8 @@ describe("bank API", () => {
     expect(res.status).toBe(200);
     const data = (await res.json()) as { bank: { bankIfsc: string } };
     expect(data.bank.bankIfsc).toBe("SBIN0123456");
-    expect((await patchBank(jsonRequest({ bankName: "SBI", bankAccount: "37482910564", bankIfsc: "sbin0123456" }))).status).toBe(200);
+    expect((await patchBank(jsonRequest({ bankHolder: "T B V P Reddy", bankName: "SBI", bankBranch: "Guntur", bankAccount: "37482910564", bankIfsc: "sbin0123456" }))).status).toBe(200);
+    expect((await patchBank(jsonRequest({ bankName: "SBI", bankAccount: "37482910564", bankIfsc: "SBIN1123456" }))).status).toBe(400);
     expect((await patchBank(jsonRequest({ bankName: "SBI", bankAccount: "123", bankIfsc: "BADIFSC" }))).status).toBe(400);
   });
 });
