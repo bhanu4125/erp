@@ -130,7 +130,7 @@ async function main() {
   });
   await prisma.surveyResponse.createMany({
     data: [
-      { studentId: id, survey: "Student Satisfaction Survey", response: "Satisfied", submitted: true },
+      { studentId: id, survey: "Student Satisfaction Survey", response: JSON.stringify({ answers: { "teach-clarity": 4, "teach-engagement": 5, "infra-classrooms": 4 }, comments: "Good labs this semester." }), submitted: true },
       { studentId: id, survey: "Course End Survey", response: "", submitted: false },
     ],
   });

@@ -107,6 +107,13 @@ export const bankPatchSchema = z.object({
   bankIfsc: z.string().trim().regex(/^[A-Za-z]{4}0[A-Za-z0-9]{6}$/, "Enter a valid IFSC (e.g. SBIN0123456)"),
 });
 
+export const surveyPostSchema = z.object({
+  survey: z.enum(["Student Satisfaction Survey", "Course End Survey"]),
+  answers: z.record(z.string(), z.number().int().min(1).max(5)),
+  comments: z.string().trim().max(1000).optional(),
+  subject: z.string().trim().max(120).optional(),
+});
+
 export const counsellingPostSchema = z.discriminatedUnion("kind", [
   z.object({
     kind: z.literal("session"),
