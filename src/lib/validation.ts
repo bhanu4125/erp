@@ -64,12 +64,20 @@ export const notePatchSchema = z.object({
   title: z.string().trim().min(1).optional(),
 });
 
-export const leaveCreateSchema = z.object({
-  type: z.string().trim().min(1),
-  fromDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  toDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  reason: z.string().trim().min(1),
-});
+export const LEAVE_TYPES = ["Medical", "Personal", "On-Duty", "Casual Leave", "Sick Leave", "On Duty (OD)", "Exam Leave"] as const;
+
+export const leaveCreateSchema = z
+  .object({
+    type: z.enum(LEAVE_TYPES),
+    fromDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    toDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    reason: z.string().trim().min(1),
+    attachmentName: z.string().trim().max(200).optional(),
+  })
+  .refine((data) => data.toDate >= data.fromDate, {
+    message: "End date must be on or after start date",
+    path: ["toDate"],
+  });
 
 export const leavePatchSchema = z.object({
   id: z.string().min(1),

@@ -113,6 +113,7 @@ model LeaveRequest {
   fromDate  String
   toDate    String
   reason    String
+  attachmentName String @default("")
   status    String   @default("Pending")
   createdAt DateTime @default(now())
 }

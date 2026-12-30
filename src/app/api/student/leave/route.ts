@@ -28,6 +28,20 @@ export async function POST(request: Request) {
   return NextResponse.json({ leave }, { status: 201 });
 }
 
+export async function DELETE(request: Request) {
+  const user = getSessionUser();
+  if (!user) return unauthorized();
+  const id = new URL(request.url).searchParams.get("id");
+  if (!id) return NextResponse.json({ error: "Leave id is required" }, { status: 400 });
+  const existing = await prisma.leaveRequest.findFirst({ where: { id, studentId: user.id } });
+  if (!existing) return NextResponse.json({ error: "Leave request not found" }, { status: 404 });
+  if (existing.status !== "Pending") {
+    return NextResponse.json({ error: "Only pending leave requests can be withdrawn" }, { status: 409 });
+  }
+  await prisma.leaveRequest.delete({ where: { id } });
+  return NextResponse.json({ ok: true });
+}
+
 export async function PATCH(request: Request) {
   const user = getSessionUser();
   if (!user) return unauthorized();

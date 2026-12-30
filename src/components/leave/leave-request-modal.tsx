@@ -10,6 +10,7 @@ export interface LeaveInput {
   fromDate: string;
   toDate: string;
   reason: string;
+  attachmentName?: string;
   status: string;
 }
 
@@ -21,7 +22,8 @@ interface LeaveRequestModalProps {
 
 export function LeaveRequestModal({ open, onClose, onAdded }: LeaveRequestModalProps) {
   const { showToast } = useToast();
-  const [type, setType] = useState("Casual Leave");
+  const [type, setType] = useState("Medical");
+  const [attachmentName, setAttachmentName] = useState("");
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
   const [reason, setReason] = useState("");
@@ -38,13 +40,13 @@ export function LeaveRequestModal({ open, onClose, onAdded }: LeaveRequestModalP
       const res = await fetch("/api/student/leave", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type, fromDate, toDate, reason: reason.trim() }),
+        body: JSON.stringify({ type, fromDate, toDate, reason: reason.trim(), attachmentName: attachmentName.trim() || undefined }),
       });
       const data = (await res.json().catch(() => null)) as { leave?: LeaveInput; error?: string } | null;
       if (!res.ok || !data?.leave) { setError(data?.error ?? "Could not submit the leave request."); return; }
       onAdded(data.leave);
       showToast("Success", "Leave request submitted!");
-      setReason(""); setFromDate(""); setToDate("");
+      setReason(""); setFromDate(""); setToDate(""); setAttachmentName("");
       onClose();
     } catch {
       setError("Network error. Please try again.");
@@ -60,7 +62,7 @@ export function LeaveRequestModal({ open, onClose, onAdded }: LeaveRequestModalP
       <form onSubmit={submit} className="space-y-3" noValidate>
         <label className="block"><span className="mb-1 block text-sm font-medium text-slate-700">Leave type</span>
           <select value={type} onChange={(e) => setType(e.target.value)} className={field}>
-            <option>Casual Leave</option><option>Sick Leave</option><option>On Duty (OD)</option><option>Exam Leave</option>
+            <option>Medical</option><option>Personal</option><option>On-Duty</option><option>Casual Leave</option><option>Sick Leave</option><option>On Duty (OD)</option><option>Exam Leave</option>
           </select></label>
         <div className="grid grid-cols-2 gap-3">
           <label className="block"><span className="mb-1 block text-sm font-medium text-slate-700">From</span>
@@ -70,6 +72,8 @@ export function LeaveRequestModal({ open, onClose, onAdded }: LeaveRequestModalP
         </div>
         <label className="block"><span className="mb-1 block text-sm font-medium text-slate-700">Reason</span>
           <textarea value={reason} onChange={(e) => setReason(e.target.value)} rows={3} placeholder="Brief reason for leave" className={field} /></label>
+        <label className="block"><span className="mb-1 block text-sm font-medium text-slate-700">Attachment name (optional)</span>
+          <input value={attachmentName} onChange={(e) => setAttachmentName(e.target.value)} placeholder="e.g. medical-certificate.pdf" className={field} /></label>
         {error ? <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p> : null}
         <div className="flex justify-end gap-2 pt-1">
           <button type="button" onClick={onClose} className="rounded-lg border border-cardBorder px-4 py-2 text-sm font-semibold hover:bg-slate-50">Cancel</button>
