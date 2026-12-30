@@ -144,21 +144,26 @@ model CounsellingSession {
 }
 
 model ExamNotification {
-  id        String   @id @default(cuid())
-  title     String
-  semester  String
-  examDate  String
-  venue     String   @default("")
-  createdAt DateTime @default(now())
+  id                  String   @id @default(cuid())
+  title               String
+  semester            String
+  category            String   @default("Circular")
+  examDate            String
+  venue               String   @default("")
+  feeDeadline         String   @default("")
+  hallTicketAvailable Boolean  @default(false)
+  createdAt           DateTime @default(now())
 }
 
 model ExamRoutine {
   id        String   @id @default(cuid())
   subject   String
   semester  String
+  session   String   @default("Semester")
   examDate  String
   time      String
   hall      String   @default("")
+  seatNo    String   @default("")
   createdAt DateTime @default(now())
 }
 
@@ -171,6 +176,9 @@ model ExamResult {
   credits   Float
   grade     String
   sgpa      Float
+  internal  Int      @default(0)
+  external  Int      @default(0)
+  totalMarks Int     @default(0)
   createdAt DateTime @default(now())
 }
 

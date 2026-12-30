@@ -3,6 +3,9 @@ import { SectionPlaceholder } from "@/components/layout/section-placeholder";
 import { CalendarPage } from "@/components/calendar/calendar-page";
 import { ClassRoutinePage } from "@/components/routine/class-routine-page";
 import { CourseEndSurveyPage } from "@/components/surveys/course-end-survey-page";
+import { ExamNotificationsPage } from "@/components/exams/notifications-page";
+import { ExamResultsPage } from "@/components/exams/results-page";
+import { ExamRoutinePage } from "@/components/exams/routine-page";
 import { SatisfactionSurveyPage } from "@/components/surveys/satisfaction-survey-page";
 import { TestList } from "@/components/tests/test-list";
 import { SIDEBAR_LINKS, SIDEBAR_PAGE_SLUGS } from "@/lib/nav";
@@ -22,6 +25,15 @@ export default function SidebarPage({ params }: { params: { page: string } }) {
   }
   if (params.page === "course-end-survey") {
     return <CourseEndSurveyPage />;
+  }
+  if (params.page === "exam-notification") {
+    return <ExamNotificationsPage />;
+  }
+  if (params.page === "exam-routine") {
+    return <ExamRoutinePage />;
+  }
+  if (params.page === "exam-results") {
+    return <ExamResultsPage />;
   }
   const link = SIDEBAR_LINKS.find((l) => l.href === `/dashboard/${params.page}`);
   if (!link) notFound();
