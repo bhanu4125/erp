@@ -73,3 +73,81 @@ export function overallPercentage(stats: SubjectAttendance[]): number {
   const attended = stats.reduce((sum, s) => sum + s.present + s.od, 0);
   return total === 0 ? 0 : Math.round((attended / total) * 1000) / 10;
 }
+
+export type DayAttendanceStatus = "PRESENT" | "ABSENT" | "OD" | "HOLIDAY" | "NONE";
+
+export interface MonthlyDay {
+  date: string; // YYYY-MM-DD
+  day: number;
+  status: DayAttendanceStatus;
+}
+
+function pad2(value: number): string {
+  return String(value).padStart(2, "0");
+}
+
+/**
+ * Day-by-day status matrix for a YYYY-MM month.
+ * A day with only absences is ABSENT, only OD periods is OD, any attendance is PRESENT;
+ * Sundays without classes are HOLIDAY, other empty days are NONE.
+ */
+export function monthlyMatrix(records: AttendanceRecordInput[], month: string): MonthlyDay[] {
+  const match = /^(\d{4})-(\d{2})$/.exec(month);
+  if (!match) return [];
+  const year = Number(match[1]);
+  const monthIndex = Number(match[2]) - 1;
+  const daysInMonth = new Date(Date.UTC(year, monthIndex + 1, 0)).getUTCDate();
+  const byDate = new Map<string, AttendanceRecordInput[]>();
+  for (const record of records) {
+    if (!record.date.startsWith(month)) continue;
+    const list = byDate.get(record.date) ?? [];
+    list.push(record);
+    byDate.set(record.date, list);
+  }
+  const days: MonthlyDay[] = [];
+  for (let day = 1; day <= daysInMonth; day += 1) {
+    const date = `${year}-${pad2(monthIndex + 1)}-${pad2(day)}`;
+    const dayRecords = byDate.get(date) ?? [];
+    let status: DayAttendanceStatus = "NONE";
+    const present = dayRecords.filter((r) => r.status === "PRESENT").length;
+    const absent = dayRecords.filter((r) => r.status === "ABSENT").length;
+    const od = dayRecords.filter((r) => r.status === "OD").length;
+    if (present + od > 0) status = od > 0 && present === 0 ? "OD" : "PRESENT";
+    else if (absent > 0) status = "ABSENT";
+    else if (new Date(Date.UTC(year, monthIndex, day)).getUTCDay() === 0) status = "HOLIDAY";
+    days.push({ date, day, status });
+  }
+  return days;
+}
+
+export function monthlySubjectStats(records: AttendanceRecordInput[], month: string): SubjectAttendance[] {
+  return computeSubjectStats(records.filter((r) => r.date.startsWith(month)));
+}
+
+export interface SemesterAttendanceSummary {
+  semester: string;
+  subjects: SubjectAttendance[];
+  overallPercentage: number;
+  totalClasses: number;
+}
+
+export function semesterBreakdown(records: AttendanceRecordInput[]): SemesterAttendanceSummary[] {
+  const bySemester = new Map<string, AttendanceRecordInput[]>();
+  for (const record of records) {
+    const semester = record.semester ?? "4-1";
+    const list = bySemester.get(semester) ?? [];
+    list.push(record);
+    bySemester.set(semester, list);
+  }
+  return Array.from(bySemester.entries())
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([semester, semesterRecords]) => {
+      const subjects = computeSubjectStats(semesterRecords);
+      return { semester, subjects, overallPercentage: overallPercentage(subjects), totalClasses: semesterRecords.length };
+    });
+}
+
+/** Subjects below the 75% safe threshold. */
+export function shortageSubjects(stats: SubjectAttendance[], threshold = TARGET_PERCENTAGE): SubjectAttendance[] {
+  return stats.filter((s) => s.percentage < threshold);
+}
