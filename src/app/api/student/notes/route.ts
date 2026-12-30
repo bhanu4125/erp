@@ -10,12 +10,15 @@ export async function GET(request: Request) {
   const subject = params.get("subject") ?? undefined;
   const semester = params.get("semester") ?? undefined;
   const q = params.get("q") ?? undefined;
+  const bookmarkedParam = params.get("bookmarked");
+  const bookmarked = bookmarkedParam === "true" ? true : bookmarkedParam === "false" ? false : undefined;
   const notes = await prisma.studyNote.findMany({
     where: {
       studentId: user.id,
       ...(subject ? { subject: { contains: subject } } : {}),
       ...(semester ? { semester } : {}),
       ...(q ? { title: { contains: q } } : {}),
+      ...(bookmarked !== undefined ? { bookmarked } : {}),
     },
     orderBy: { createdAt: "desc" },
   });
@@ -48,7 +51,8 @@ export async function PATCH(request: Request) {
   if (!existing) return NextResponse.json({ error: "Note not found" }, { status: 404 });
   const note = await prisma.studyNote.update({
     where: { id: parsed.data.id },
-    data: { bookmarked: parsed.data.bookmarked, title: parsed.data.title },
+    // PATCH with only an id toggles the bookmark; an explicit value wins.
+    data: { bookmarked: parsed.data.bookmarked ?? !existing.bookmarked, title: parsed.data.title },
   });
   return NextResponse.json({ note });
 }
