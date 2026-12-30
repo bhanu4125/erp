@@ -136,6 +136,7 @@ model CounsellingSession {
   studentId   String
   student     Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
   mentorName  String
+  topic       String   @default("")
   date        String
   remarks     String   @default("")
   status      String   @default("Scheduled")

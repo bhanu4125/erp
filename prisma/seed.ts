@@ -105,7 +105,7 @@ async function main() {
     ],
   });
   await prisma.counsellingSession.create({
-    data: { studentId: id, mentorName: "Dr. K. Sravani", date: "2026-08-08", remarks: "Progress reviewed", status: "Completed" },
+    data: { studentId: id, mentorName: "Dr. K. Sravani", topic: "Semester progress", date: "2026-08-08", remarks: "Progress reviewed", status: "Completed" },
   });
   await prisma.examResult.createMany({
     data: [

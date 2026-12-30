@@ -95,3 +95,23 @@
 - **LOC:** 6,163 lines in `src/` + `prisma/` (4,664 production + 1,499 test; 6,636 tracked lines excluding `package-lock.json`)
 - **Verification:** `npm run lint && npm run typecheck && npm test && npm run build` — all passing; GitHub Actions CI green on `main`; all 9 wired tab routes return HTTP 200
 - **Delivered:** ATTENDANCE (table, filters, 75% calculator, charts), FEES ASSIGN (ledger, payment modal, printable receipt), BOOK ISSUES (₹2/day fines, renewal modal), NOTES, LEAVE, DOCUMENTS, BANK INFO, SUMMARY and COUNSELLING tabs — each with API, UI, feature modal/drawer and tests. PRs #50–#73 follow the same api→ui→feature→test pattern as the explicitly specified #36–#49.
+
+## Phase 2 Enhancement Pass (spec refinement of PRs #50–#73)
+
+| GH PR | Branch | Title | Status |
+|---|---|---|---|
+| #76 | `feat/notes-enhancements` | bookmark filter, grid pills, download and preview modal | Merged |
+| #77 | `feat/leave-enhancements` | withdraw DELETE, counters, status filter and attachment | Merged |
+| #78 | `feat/documents-enhancements` | DELETE, five-card vault, viewer modal and upload preview | Merged |
+| #79 | `feat/bank-enhancements` | holder/branch, show-hide toggle and live IFSC validation | Merged |
+| #80 | `feat/summary-enhancements` | CGPA/documents aggregation, animated KPI strip and timeline | Merged |
+| #81 | `feat/counselling-enhancements` | counsellor card, session timeline and topic/notes request modal | Merged |
+
+### Cumulative Metrics (verified on `main` after GH PR #81)
+
+- **Merged PRs:** 81 total on GitHub (Phase 1 GH #1–#36, Phase 2 spec PRs #36–#73 as GH #37–#74, docs GH #75, enhancement pass GH #76–#81)
+- **Commits:** 163 on `main` (161 before the counselling enhancement + its commit and merge)
+- **Tests:** 101 passing tests in 27 test files (`npm test`), up from 90 after the first Phase 2 pass
+- **LOC:** 7,125 lines in `src/` + `prisma/` (5,448 production incl. Prisma schema/seed + 1,677 test)
+- **Verification:** `npm run lint && npm run typecheck && npm test` — all passing
+- **Delivered in this pass:** NOTES bookmarked filter + toggle PATCH, semester/subject pills, download and Note Preview modal with unit syllabus; LEAVE withdraw-DELETE, Total/Approved/Pending/Rejected counters, status filter, Medical/Personal/On-Duty + attachment; DOCUMENTS DELETE, SSC/Intermediate/Aadhaar/College ID/Bonafide vault, Document Viewer and base64 upload preview; BANK holder/branch, masked account show/hide, live IFSC validation; SUMMARY CGPA/pending-fees/documents aggregation, animated KPI counters, recent-activity timeline; COUNSELLING counsellor card (department/email/cabin), session timeline and topic/notes request modal.

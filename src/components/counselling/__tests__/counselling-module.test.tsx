@@ -23,6 +23,11 @@ describe("CounsellingTab", () => {
     expect(screen.getAllByText("Dr. K. Sravani").length).toBeGreaterThan(0);
     expect(screen.getByText(/please upload your income certificate/i)).toBeInTheDocument();
     expect(screen.getByText("Completed")).toBeInTheDocument();
+    expect(screen.getByText("Faculty Counsellor")).toBeInTheDocument();
+    expect(screen.getByText(/sravani\.k@vvit\.net/)).toBeInTheDocument();
+    expect(screen.getByText(/Room 304, CSE Block/)).toBeInTheDocument();
+    expect(screen.getByText("Session history")).toBeInTheDocument();
+    expect(screen.getByText("Semester progress")).toBeInTheDocument();
   });
 });
 
@@ -39,8 +44,14 @@ describe("CounsellingSessionModal", () => {
       </ToastProvider>
     );
     await userEvent.type(screen.getByLabelText(/Preferred date/i), "2026-09-10");
+    await userEvent.type(screen.getByLabelText(/Topic/i), "SGPA plan");
+    await userEvent.type(screen.getByLabelText(/Notes/i), "Need guidance");
     await userEvent.click(screen.getByRole("button", { name: "Request Session" }));
     expect(onAdded).toHaveBeenCalledWith(expect.objectContaining({ status: "Scheduled" }));
+    const fetchMock = fetch as unknown as { mock: { calls: unknown[][] } };
+    const body = JSON.parse(String((fetchMock.mock.calls[0]?.[1] as { body: string }).body)) as { topic?: string; remarks?: string };
+    expect(body.topic).toBe("SGPA plan");
+    expect(body.remarks).toBe("Need guidance");
   });
 });
 

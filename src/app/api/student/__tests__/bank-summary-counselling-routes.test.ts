@@ -86,10 +86,12 @@ describe("counselling API", () => {
   it("lists sessions/messages and accepts sessions and chat posts", async () => {
     const res = await getCounselling();
     expect(res.status).toBe(200);
-    const data = (await res.json()) as { sessions: unknown[]; messages: unknown[] };
+    const data = (await res.json()) as { sessions: unknown[]; messages: unknown[]; counsellor: { name: string; cabin: string } };
     expect(data.sessions).toHaveLength(1);
     expect(data.messages).toHaveLength(1);
-    expect((await postCounselling(jsonRequest({ kind: "session", mentorName: "Dr. S", date: "2026-09-10" }))).status).toBe(201);
+    expect(data.counsellor.name).toBe("Dr. K. Sravani");
+    expect(data.counsellor.cabin).toContain("CSE Block");
+    expect((await postCounselling(jsonRequest({ kind: "session", mentorName: "Dr. S", topic: "SGPA plan", date: "2026-09-10", remarks: "Need guidance" }))).status).toBe(201);
     expect((await postCounselling(jsonRequest({ kind: "chat", body: "Hello ma'am" }))).status).toBe(201);
     expect((await postCounselling(jsonRequest({ kind: "chat", body: "" }))).status).toBe(400);
   });
