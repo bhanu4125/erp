@@ -125,6 +125,30 @@ export const counsellingPostSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("chat"), body: z.string().trim().min(1) }),
 ]);
 
+export const achievementCreateSchema = z.object({
+  title: z.string().trim().min(1, "Title is required"),
+  category: z.enum(["Hackathon", "Certification", "Sports", "Academic", "Other"]),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Date must be YYYY-MM-DD"),
+  description: z.string().trim().max(500).optional(),
+  issuer: z.string().trim().max(160).optional(),
+  certificateUrl: z.string().trim().max(2000).optional(),
+});
+
+export const internshipCreateSchema = z.object({
+  company: z.string().trim().min(1, "Company is required"),
+  role: z.string().trim().min(1, "Role is required"),
+  mode: z.enum(["Remote", "Onsite"]).default("Remote"),
+  duration: z.string().trim().max(120).optional(),
+  stipend: z.number().nonnegative("Stipend cannot be negative").default(0),
+  status: z.enum(["Applied", "In Progress", "Completed", "Rejected"]).default("Applied"),
+  vivaStatus: z.enum(["Pending", "Scheduled", "Completed"]).default("Pending"),
+  offerLetterName: z.string().trim().max(200).optional(),
+});
+
+export const internshipPatchSchema = internshipCreateSchema.partial().extend({
+  id: z.string().min(1),
+});
+
 export type LoginInput = z.infer<typeof loginSchema>;
 export type ProfilePatchInput = z.infer<typeof profilePatchSchema>;
 export type HistoryPatchInput = z.infer<typeof historyPatchSchema>;

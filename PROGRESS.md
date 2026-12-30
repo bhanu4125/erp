@@ -115,3 +115,23 @@
 - **LOC:** 7,125 lines in `src/` + `prisma/` (5,448 production incl. Prisma schema/seed + 1,677 test)
 - **Verification:** `npm run lint && npm run typecheck && npm test` — all passing
 - **Delivered in this pass:** NOTES bookmarked filter + toggle PATCH, semester/subject pills, download and Note Preview modal with unit syllabus; LEAVE withdraw-DELETE, Total/Approved/Pending/Rejected counters, status filter, Medical/Personal/On-Duty + attachment; DOCUMENTS DELETE, SSC/Intermediate/Aadhaar/College ID/Bonafide vault, Document Viewer and base64 upload preview; BANK holder/branch, masked account show/hide, live IFSC validation; SUMMARY CGPA/pending-fees/documents aggregation, animated KPI counters, recent-activity timeline; COUNSELLING counsellor card (department/email/cabin), session timeline and topic/notes request modal.
+
+## Phase 3 — Test Portal, Calendar, Surveys, Exams, Attendance Analytics, Student Growth (spec PRs #74–#109)
+
+| GH PR | Branch | Spec PRs | Title | Status |
+|---|---|---|---|---|
+| #82 | `feat/test-portal` | #74–#77 | online test portal API, list and runner | Merged |
+| #83 | `feat/calendar-routine` | #78–#83 | academic calendar and class routine | Merged |
+| #84 | `feat/surveys` | #84–#88 | satisfaction and course-end surveys with receipts | Merged |
+| #85 | `feat/exams-suite` | #89–#97 | notifications, routine, results, GPA simulator and grade card | Merged |
+| #86 | `feat/attendance-analytics` | #98–#102 | monthly heatmap, summary and CSV exporter | Merged |
+| #87 | `feat/student-growth` | #103–#109 | counsellor page, achievements and internships (+ this sync) | Merged |
+
+### Cumulative Metrics (verified on `main` after GH PR #87)
+
+- **Merged PRs:** 87 total on GitHub (Phase 3 spec PRs #74–#109 delivered as GH #82–#87, one section PR each)
+- **Commits:** 175 on `main` (173 before the student-growth PR + its commit and merge)
+- **Tests:** 146 passing tests in 39 test files (`npm test`), up from 101 after Phase 2
+- **LOC:** 11,364 lines in `src/` + `prisma/` (8,879 production incl. Prisma schema/seed + 2,485 test)
+- **Verification:** `npm run lint && npm run typecheck && npm test && npm run build` — all passing
+- **Delivered:** Online Test portal (`/api/tests`, scoring submit, `/test` list, `/test/[id]` runner with countdown/palette/auto-submit); Academic Calendar (`/api/calendar`, monthly grid, category pills, day panel) and Class Routine (`/api/routine/class`, Mon–Sat timetable, live highlight, compact/print); Surveys (`/api/surveys` duplicate-guarded, satisfaction Likert + course-end CO matrix + Submitted Surveys receipts); Exams Suite (notifications with hall-ticket modal, routine with seats/countdowns, results with Internal/External marks, SGPA/CGPA charts, Target GPA Simulator, printable grade card); Attendance Analytics (`/api/attendance/monthly` matrix, heatmap + monthly chart, summary shortage alerts, typed `src/lib/csv.ts` exporter); Student Growth (`/counsellor` with office hours + ticket form, achievements & internships full CRUD APIs and Add/Edit modals). All 12 sidebar pages and the Test portal are now fully wired (also reachable via `/dashboard/<slug>`).

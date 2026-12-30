@@ -141,10 +141,13 @@ async function main() {
     ],
   });
   await prisma.achievement.create({
-    data: { studentId: id, title: "Smart India Hackathon Finalist", category: "Hackathon", date: "2026-03-15", description: "Built an AI attendance assistant" },
+    data: { studentId: id, title: "Smart India Hackathon Finalist", category: "Hackathon", date: "2026-03-15", description: "Built an AI attendance assistant", issuer: "MoE, Govt. of India" },
   });
-  await prisma.internship.create({
-    data: { studentId: id, company: "Tech Mahindra", role: "Software Intern", status: "Completed", stipend: 15000 },
+  await prisma.internship.createMany({
+    data: [
+      { studentId: id, company: "Tech Mahindra", role: "Software Intern", status: "Completed", stipend: 15000, mode: "Remote", duration: "Jun 2026 – Aug 2026", vivaStatus: "Completed", offerLetterName: "techm-offer.pdf" },
+      { studentId: id, company: "Zoho Corporation", role: "Frontend Intern", status: "In Progress", stipend: 20000, mode: "Onsite", duration: "Dec 2026 – Feb 2027", vivaStatus: "Scheduled", offerLetterName: "zoho-offer.pdf" },
+    ],
   });
   await prisma.onlineTest.createMany({
     data: [
