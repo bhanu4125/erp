@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { BadgeCheck, Clock, Eye, FileCheck2, Plus, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { EmptyState } from "@/components/ui/skeleton";
 import { ProfileTabsNav } from "@/components/profile/profile-tabs-nav";
 import { useToast } from "@/components/toast/toast-provider";
 import { DocumentUploadModal, type DocumentInput } from "./document-upload-modal";
@@ -93,7 +94,7 @@ export function DocumentsTab() {
               </div>
             </article>
           ))}
-          {documents.length === 0 ? <p className="text-sm text-slate-500">No documents uploaded yet.</p> : null}
+          {documents.length === 0 ? <EmptyState title="No documents yet" message="No documents uploaded yet. Upload your first document to start the vault." actionLabel="Upload Document" onAction={() => setUploadOpen(true)} /> : null}
         </div>
       </section>
       <DocumentUploadModal open={uploadOpen} onClose={() => setUploadOpen(false)} onAdded={(d) => setDocuments((prev) => [d, ...prev])} />

@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Clock3, FileText, Play } from "lucide-react";
 import Link from "next/link";
+import { EmptyState } from "@/components/ui/skeleton";
 import { useEffect, useMemo, useState } from "react";
 import { PageShell } from "@/components/layout/page-shell";
 import { CardHover, StaggerItem, StaggerList } from "@/components/ui/motion-primitives";
@@ -84,7 +85,7 @@ export function TestList() {
               </StaggerItem>
             );
           })}
-          {visible.length === 0 ? <p className="text-sm text-slate-500">No tests in this category.</p> : null}
+          {visible.length === 0 ? <EmptyState title="No tests here" message="No tests in this category. Check back after your faculty schedules one." /> : null}
         </StaggerList>
       </PageShell>
     </motion.div>

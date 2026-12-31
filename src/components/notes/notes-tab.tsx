@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Bookmark, BookmarkCheck, Download, Eye, FileText, Plus, Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import { EmptyState } from "@/components/ui/skeleton";
 import { ProfileTabsNav } from "@/components/profile/profile-tabs-nav";
 import { cn } from "@/lib/utils";
 import { triggerNoteDownload } from "@/lib/notes";
@@ -133,7 +134,7 @@ export function NotesTab() {
               </div>
             </article>
           ))}
-          {filtered.length === 0 ? <p className="text-sm text-slate-500">No notes match these filters.</p> : null}
+          {filtered.length === 0 ? <EmptyState title="No notes found" message="No notes match these filters. Try clearing the search or another subject." /> : null}
         </div>
       </section>
       <NotesUploadModal open={addOpen} onClose={() => setAddOpen(false)} onAdded={(n) => setNotes((prev) => [n, ...prev])} />
