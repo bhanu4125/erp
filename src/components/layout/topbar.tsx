@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { CounsellorChatLauncher } from "@/components/counselling/counsellor-chat-launcher";
+import { SettingsModal } from "@/components/settings/settings-modal";
 import { NotificationCenter } from "@/components/notifications/notification-center";
 import { DEMO_STUDENT } from "@/lib/types";
 
@@ -17,6 +18,7 @@ interface TopbarProps {
 export function Topbar({ onMenuClick, studentName = DEMO_STUDENT.name, unreadCount = 1 }: TopbarProps) {
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [liveUnread, setLiveUnread] = useState(unreadCount);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -68,15 +70,16 @@ export function Topbar({ onMenuClick, studentName = DEMO_STUDENT.name, unreadCou
             <Link href="/dashboard/profile" role="menuitem" onClick={() => setMenuOpen(false)} className="flex items-center gap-2 px-4 py-2 text-sm hover:bg-slate-50">
               <User className="h-4 w-4" aria-hidden /> Profile
             </Link>
-            <Link href="/dashboard/profile" role="menuitem" onClick={() => setMenuOpen(false)} className="flex items-center gap-2 px-4 py-2 text-sm hover:bg-slate-50">
+            <button type="button" role="menuitem" onClick={() => { setMenuOpen(false); setSettingsOpen(true); }} className="flex w-full items-center gap-2 px-4 py-2 text-sm hover:bg-slate-50">
               <Settings className="h-4 w-4" aria-hidden /> Settings
-            </Link>
+            </button>
             <button type="button" role="menuitem" onClick={() => void logout()} className="flex w-full items-center gap-2 px-4 py-2 text-sm text-red-700 hover:bg-red-50">
               <LogOut className="h-4 w-4" aria-hidden /> Logout
             </button>
           </div>
         ) : null}
       </div>
+      <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
     </header>
   );
 }
