@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { ToastProvider } from "@/components/toast/toast-provider";
 import { Sidebar } from "../sidebar";
 import { Topbar } from "../topbar";
 
@@ -36,7 +37,11 @@ describe("Sidebar", () => {
 
 describe("Topbar", () => {
   it("shows the student name, chat, bell with unread dot and avatar menu", async () => {
-    render(<Topbar />);
+    render(
+      <ToastProvider>
+        <Topbar />
+      </ToastProvider>
+    );
     expect(screen.getByText("TUMMA BHANU VENKATA PAVAN REDDY")).toBeInTheDocument();
     expect(screen.getByLabelText(/Open counsellor chat/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Notifications, \d+ unread/i)).toBeInTheDocument();

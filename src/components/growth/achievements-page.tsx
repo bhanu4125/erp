@@ -7,6 +7,7 @@ import { PageShell } from "@/components/layout/page-shell";
 import { useToast } from "@/components/toast/toast-provider";
 import { cn } from "@/lib/utils";
 import { ACHIEVEMENT_CATEGORIES, FALLBACK_ACHIEVEMENTS, filterAchievements, type AchievementLike } from "@/lib/growth";
+import { StaggerItem, StaggerList } from "@/components/ui/motion-primitives";
 import { AchievementModal } from "./achievement-modal";
 
 export function AchievementsPage() {
@@ -62,9 +63,10 @@ export function AchievementsPage() {
             </button>
           ))}
         </div>
-        <div className="mt-5 grid gap-4 md:grid-cols-2">
+        <StaggerList className="mt-5 grid gap-4 md:grid-cols-2">
           {visible.map((a) => (
-            <article key={a.id} className="rounded-xl border border-cardBorder p-4 shadow-sm">
+            <StaggerItem key={a.id}>
+            <article className="h-full rounded-xl border border-cardBorder p-4 shadow-sm">
               <div className="flex items-start gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-stepperPanel">
                   <Trophy className="h-5 w-5 text-headingOrange" aria-hidden />
@@ -86,9 +88,10 @@ export function AchievementsPage() {
                 </a>
               ) : null}
             </article>
+            </StaggerItem>
           ))}
           {visible.length === 0 ? <p className="text-sm text-slate-500">No achievements in this category yet.</p> : null}
-        </div>
+        </StaggerList>
       </PageShell>
       <AchievementModal open={addOpen} onClose={() => setAddOpen(false)} onAdded={(a) => setAchievements((prev) => [a, ...prev])} />
     </motion.div>
