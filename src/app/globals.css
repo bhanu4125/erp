@@ -30,11 +30,19 @@ body {
 @media print {
   aside,
   header,
-  nav {
+  nav,
+  .no-print {
     display: none !important;
   }
   body {
     background: #ffffff;
+  }
+  main {
+    padding: 0 !important;
+  }
+  section,
+  table {
+    box-shadow: none !important;
   }
 }
 
