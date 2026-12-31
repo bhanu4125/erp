@@ -5,6 +5,7 @@ import { Clock3, FileText, Play } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { PageShell } from "@/components/layout/page-shell";
+import { CardHover, StaggerItem, StaggerList } from "@/components/ui/motion-primitives";
 import { cn } from "@/lib/utils";
 import { testBucket, type OnlineTestSummary } from "@/lib/tests";
 
@@ -53,11 +54,13 @@ export function TestList() {
             </button>
           ))}
         </div>
-        <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <StaggerList className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {visible.map((test) => {
             const bucket = testBucket(test, today);
             return (
-              <article key={test.id} className="rounded-xl border border-cardBorder p-4 shadow-sm">
+              <StaggerItem key={test.id}>
+              <CardHover className="h-full">
+              <article className="h-full rounded-xl border border-cardBorder p-4 shadow-sm">
                 <div className="flex items-start gap-3">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-stepperPanel">
                     <FileText className="h-5 w-5 text-stepperBlue" aria-hidden />
@@ -77,10 +80,12 @@ export function TestList() {
                   </Link>
                 ) : null}
               </article>
+              </CardHover>
+              </StaggerItem>
             );
           })}
           {visible.length === 0 ? <p className="text-sm text-slate-500">No tests in this category.</p> : null}
-        </div>
+        </StaggerList>
       </PageShell>
     </motion.div>
   );
