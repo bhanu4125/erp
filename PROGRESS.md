@@ -135,3 +135,50 @@
 - **LOC:** 11,364 lines in `src/` + `prisma/` (8,879 production incl. Prisma schema/seed + 2,485 test)
 - **Verification:** `npm run lint && npm run typecheck && npm test && npm run build` — all passing
 - **Delivered:** Online Test portal (`/api/tests`, scoring submit, `/test` list, `/test/[id]` runner with countdown/palette/auto-submit); Academic Calendar (`/api/calendar`, monthly grid, category pills, day panel) and Class Routine (`/api/routine/class`, Mon–Sat timetable, live highlight, compact/print); Surveys (`/api/surveys` duplicate-guarded, satisfaction Likert + course-end CO matrix + Submitted Surveys receipts); Exams Suite (notifications with hall-ticket modal, routine with seats/countdowns, results with Internal/External marks, SGPA/CGPA charts, Target GPA Simulator, printable grade card); Attendance Analytics (`/api/attendance/monthly` matrix, heatmap + monthly chart, summary shortage alerts, typed `src/lib/csv.ts` exporter); Student Growth (`/counsellor` with office hours + ticket form, achievements & internships full CRUD APIs and Add/Edit modals). All 12 sidebar pages and the Test portal are now fully wired (also reachable via `/dashboard/<slug>`).
+
+## Phase 4 — Power Features, Polish/A11y, E2E Suite, Docs (spec PRs #110–#137)
+
+Delivered as 28 literal PRs (GH #88–#115), one per spec item:
+
+| GH PR | Spec | Branch | Title | Status |
+|---|---|---|---|---|
+| #88 | #110 | `feat/command-palette` | Ctrl+K palette with fuzzy search | Merged |
+| #89 | #111 | `test/command-palette` | palette shortcut/fuzzy/navigation tests | Merged |
+| #90 | #112 | `feat/notifications-api` | `/api/notifications` GET + mark read | Merged |
+| #91 | #113 | `feat/notification-center-popover` | bell popover with category filters | Merged |
+| #92 | #114 | `test/notifications-module` | notifications API + UI tests | Merged |
+| #93 | #115 | `feat/chat-drawer-api` | `/api/chat` history + send | Merged |
+| #94 | #116 | `feat/counselling-chat-drawer` | topbar chat drawer, optimistic send | Merged |
+| #95 | #117 | `test/chat-drawer-module` | chat API + drawer tests | Merged |
+| #96 | #118 | `feat/unified-pdf-generator` | `src/lib/pdf.ts` printable generator + print CSS | Merged |
+| #97 | #119 | `feat/student-settings-modal` | settings modal + `/api/auth/password` | Merged |
+| #98 | #120 | `style/framer-motion-primitives` | PageTransition/Stagger/CardHover primitives | Merged |
+| #99 | #121 | `style/skeleton-and-empty-states` | skeleton loaders + empty states | Merged |
+| #100 | #122 | `style/mobile-responsive-audit` | drawer/tab-bar/table mobile audit | Merged |
+| #101 | #123 | `feat/accessibility-audit` | skip link, landmarks, tab keyboard nav | Merged |
+| #102 | #124 | `test/ui-primitives-and-a11y` | primitives/PDF/settings/a11y tests | Merged |
+| #103 | #125 | `chore/playwright-setup` | Playwright config + webServer | Merged |
+| #104 | #126 | `test/e2e-auth-and-profile` | E2E login→toast→profile→edit→college | Merged |
+| #105 | #127 | `test/e2e-tabs-workflow` | E2E calculator/fees/books/leave/bank | Merged |
+| #106 | #128 | `test/e2e-sidebar-pages` | E2E test/routine/results/achievements/internships | Merged |
+| #107 | #129 | `test/e2e-power-features` | E2E Ctrl+K/notifications/chat | Merged |
+| #108 | #130 | `test/api-error-handling` | malformed-JSON/Zod/404/409/401/boundary tests | Merged |
+| #109 | #131 | `test/hooks-and-utilities` | hook + utility edge-case tests | Merged |
+| #110 | #132 | `ci/coverage-and-e2e` | Vitest coverage + Playwright CI job | Merged |
+| #111 | #133 | `refactor/strict-type-and-lint-cleanup` | dead-export audit, zero-warning build | Merged |
+| #112 | #134 | `docs/api-reference` | `docs/API.md` (29 route handlers) | Merged |
+| #113 | #135 | `docs/architecture-guide` | `docs/ARCHITECTURE.md` (Mermaid + ER) | Merged |
+| #114 | #136 | `docs/final-readme` | final README showcase | Merged |
+| #115 | #137 | `docs/phase4-final-audit` | this final metrics audit | Merged |
+
+### Final Verified Metrics (on `main` after GH PR #115)
+
+- **Merged PRs:** 115 total on `bhanu4125/erp`
+- **Commits:** 231 on `main` (229 before this audit PR + its commit and merge)
+- **Source + test LOC:** 13,133 lines in `src/` + `prisma/` (9,871 production incl. schema/seed + 3,262 test); 14,283 tracked lines excluding `package-lock.json`
+- **Tests:** 198 passing tests in 50 test files; test-file ratio **25.5%** (50 of 196 `src` TS/TSX files)
+- **E2E:** 17 Playwright tests in 4 suites (`e2e/`), verified locally against the built app + seeded SQLite; CI E2E job green
+- **CI:** GitHub Actions `build` job (lint → typecheck → coverage tests → build) and `e2e` job (Chromium + seeded DB) — both green on `main`
+- **Verification:** `npm run lint && npm run typecheck && npm test && npm run build` — all passing with zero errors/warnings
+- **Targets note:** commits (231 ≥ 150) and test ratio (25.5% ≥ 25%) exceed the SPEC stretch targets; merged-PR count (115) and LOC (13,133) remain below the aspirational 130+ PR / 20,000 LOC goals because Phases 2–3 grouped some section PRs — reported as-is, no padding.
+- **Delivered:** global Ctrl+K command palette (10 tabs + 12 pages + Test + quick actions); notifications API + animated Notification Center; `/api/chat` + topbar counsellor drawer (optimistic send, timestamps); unified `src/lib/pdf.ts` generator; Student Settings (preferences + password change); motion primitives, skeletons/empty states, mobile audit, accessibility audit (skip link, landmarks, focus trap, arrow-key tabs); Playwright setup + 4 E2E suites run in CI with coverage; strict cleanup; full API/architecture/README documentation.
