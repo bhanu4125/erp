@@ -10,7 +10,7 @@ function hashPassword(password: string): string {
 async function main() {
   const student = await prisma.student.upsert({
     where: { rollNumber: "23BQ1A05M7" },
-    update: {},
+    update: { collegeInfo: "", collegeBoard: "", collegeMarks: "", schoolInfo: "", schoolBoard: "", schoolMarks: "" },
     create: {
       rollNumber: "23BQ1A05M7",
       name: "TUMMA BHANU VENKATA PAVAN REDDY",
@@ -118,6 +118,7 @@ async function main() {
       { studentId: id, semester: "3-2", subject: "Operating Systems", credits: 4, grade: "A+", sgpa: 9.1, internal: 29, external: 68, totalMarks: 97 },
     ],
   });
+  await prisma.examNotification.deleteMany({});
   await prisma.examNotification.createMany({
     data: [
       { id: "seed-exam-notification", title: "Mid Examinations — 4-1", semester: "4-1", category: "Circular", examDate: "2026-09-14", venue: "VVIT Main Block", hallTicketAvailable: true },
@@ -125,6 +126,7 @@ async function main() {
       { id: "seed-exam-semester", title: "Semester End Examinations Circular", semester: "4-1", category: "Circular", examDate: "2026-11-02", venue: "VVIT Main Block", feeDeadline: "2026-10-15" },
     ],
   });
+  await prisma.examRoutine.deleteMany({});
   await prisma.examRoutine.createMany({
     data: [
       { id: "seed-exam-routine", subject: "Machine Learning", semester: "4-1", session: "Mid-1", examDate: "2026-09-14", time: "10:00 AM", hall: "Room 204", seatNo: "D-17" },
@@ -165,6 +167,7 @@ async function main() {
       { studentId: id, title: "Web Technologies - React Hooks Quiz", subject: "Web Technologies", total: 5, status: "Not Started", durationMinutes: 20, startsAt: "2027-01-10", endsAt: "2027-01-20" },
     ],
   });
+  await prisma.academicEvent.deleteMany({});
   await prisma.academicEvent.createMany({
     data: [
       { id: "seed-ev-commence", title: "Semester 4-1 Commences", date: "2026-08-03", category: "Academic", description: "Classes begin for Batch 2023-27" },
