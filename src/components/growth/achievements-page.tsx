@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ExternalLink, Plus, Trash2, Trophy } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import { EmptyState } from "@/components/ui/skeleton";
 import { PageShell } from "@/components/layout/page-shell";
 import { useToast } from "@/components/toast/toast-provider";
 import { cn } from "@/lib/utils";
@@ -90,7 +91,7 @@ export function AchievementsPage() {
             </article>
             </StaggerItem>
           ))}
-          {visible.length === 0 ? <p className="text-sm text-slate-500">No achievements in this category yet.</p> : null}
+          {visible.length === 0 ? <EmptyState title="No achievements here yet" message="No achievements in this category yet." actionLabel="Add Achievement" onAction={() => setAddOpen(true)} /> : null}
         </StaggerList>
       </PageShell>
       <AchievementModal open={addOpen} onClose={() => setAddOpen(false)} onAdded={(a) => setAchievements((prev) => [a, ...prev])} />
