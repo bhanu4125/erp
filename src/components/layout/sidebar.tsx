@@ -46,6 +46,7 @@ export function Sidebar({ mobileOpen = false, onClose }: SidebarProps) {
       <nav aria-label="ERP pages" className="flex-1 overflow-y-auto px-3 py-4">
         <Link
           href="/dashboard/test"
+          onClick={onClose}
           className={cn(
             "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100",
             pathname === "/dashboard/test" && "bg-tabActive/15 text-academicNavy"

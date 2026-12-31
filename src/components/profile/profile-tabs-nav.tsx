@@ -23,7 +23,7 @@ export function ProfileTabsNav() {
 
   return (
     <div ref={listRef} role="tablist" aria-label="Profile sections" onKeyDown={onKeyDown}
-      className="flex gap-1 overflow-x-auto rounded-xl border border-cardBorder bg-white p-1.5 shadow-card">
+      className="flex w-full max-w-full gap-1 overflow-x-auto rounded-xl border border-cardBorder bg-white p-1.5 shadow-card">
       {PROFILE_TABS.map((tab) => {
         const active = pathname === tab.href;
         return (

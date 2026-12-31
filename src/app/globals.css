@@ -50,6 +50,36 @@ body {
 @media (max-width: 640px) {
   [role="tablist"] { -webkit-overflow-scrolling: touch; }
 }
+
+/* mobile-responsive-audit (Phase 4): tablet/mobile refinements */
+@media (max-width: 768px) {
+  /* Horizontal scrollable 10-tab bar with scroll snapping */
+  [role="tablist"] {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  [role="tablist"] > * {
+    scroll-snap-align: start;
+  }
+  [role="tablist"]::-webkit-scrollbar {
+    display: none;
+  }
+  /* Responsive data tables: never overflow the viewport */
+  table {
+    max-width: 100%;
+  }
+  /* Prevent iOS input zoom and keep controls thumb-friendly */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
 :focus-visible { outline: 2px solid #00c0ef; outline-offset: 2px; }
 
 /* Settings: compact table density (toggled from Student Settings modal) */

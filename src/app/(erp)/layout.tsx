@@ -25,7 +25,7 @@ export default function ErpLayout({ children }: { children: React.ReactNode }) {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25 }}
-            className="mx-auto w-full max-w-[1400px] p-4 sm:p-6"
+            className="mx-auto w-full max-w-[1400px] p-3 sm:p-6"
           >
             {children}
           </motion.main>
