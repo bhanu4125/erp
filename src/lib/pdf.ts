@@ -178,8 +178,3 @@ export function openPrintWindow(html: string): boolean {
   win.focus();
   return true;
 }
-
-/** Prints generated HTML in a new window; returns false when popups are blocked. */
-export function printDocument(html: string): boolean {
-  return openPrintWindow(html);
-}

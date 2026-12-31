@@ -5,7 +5,6 @@ import type { ReactNode } from "react";
 import { AnimatedCounter } from "@/components/summary/animated-counter";
 
 export { AnimatedCounter } from "@/components/summary/animated-counter";
-export { AnimatedCounter as Counter } from "@/components/summary/animated-counter";
 
 /** Standard page fade/slide transition used by standalone pages. */
 export function PageTransition({ children, className }: { children: ReactNode; className?: string }) {
@@ -60,5 +59,3 @@ export function CardHover({ children, className }: { children: ReactNode; classN
     </motion.div>
   );
 }
-
-export { AnimatedCounter as default };

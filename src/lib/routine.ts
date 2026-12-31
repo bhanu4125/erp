@@ -106,11 +106,6 @@ export function dayNameFor(date: Date): string {
   return DAY_NAMES[date.getDay()] ?? "Sunday";
 }
 
-export function routineForDay(routine: DayRoutine[], date: Date): DayRoutine | null {
-  const name = dayNameFor(date);
-  return routine.find((d) => d.day === name) ?? null;
-}
-
 function timeToMinutes(hhmm: string): number {
   const [h, m] = hhmm.split(":").map(Number);
   return (h ?? 0) * 60 + (m ?? 0);
