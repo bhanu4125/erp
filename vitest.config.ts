@@ -14,5 +14,12 @@ export default defineConfig({
     globals: true,
     setupFiles: ["./vitest.setup.ts"],
     include: ["src/**/*.test.{ts,tsx}"],
+    coverage: {
+      provider: "v8",
+      reporter: ["text-summary", "json-summary"],
+      reportsDirectory: "./coverage",
+      include: ["src/lib/**/*.ts", "src/app/api/**/*.ts"],
+      exclude: ["**/*.test.{ts,tsx}", "**/__tests__/**"],
+    },
   },
 });
